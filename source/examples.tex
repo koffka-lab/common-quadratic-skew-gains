@@ -1,0 +1,56 @@
+\section{Examples and stability boundaries}\label{sec:examples}
+
+Take $p=2$ and
+\begin{equation}\label{eq:example}
+ \begin{gathered}
+ a=4,\quad b=1,\quad s=1,\quad U=20,\\
+ h(z)=z_1+\tfrac14\sin z_2,\qquad u(y)=20\tanh(y/20).
+ \end{gathered}
+\end{equation}
+Then $v=(1,\tfrac14\cos z_2)$, $V=\sqrt{17}/4$ and $S=\sqrt{17}/4$. The scalar sector condition follows from $\operatorname{sech}^2t\leq\tanh(t)/t\leq1$ for $t\ne0$; for $t>0$, the first inequality follows because the derivative of $\tanh t-t\operatorname{sech}^2t$ is nonnegative. The function is even after division by $t$.
+
+The active plane rotates with $z_2$. A vector in every kernel of $K(z,y)$ must have last coordinate zero and be orthogonal to $(1,\tfrac14\cos z_2)$ for every $z_2$; thus it must be zero. There is no fixed inactive direction in this three-dimensional example. Nevertheless the $(z_2,z_2)$ derivative is
+\[
+ \frac{\partial F_2}{\partial z_2}=4-\tfrac14 u(y)\sin z_2.
+\]
+At $z_2=\pi/2$ and sufficiently large positive $y$, this is negative. Therefore $F$ is not globally monotone. Both $S<2\sqrt{ab}$ and $S<2b$ hold. For this example,
+\[
+ \TR\approx3.846606,\qquad \TC\approx2.388881,\qquad
+ \Theta_{\mathrm C,\mathrm{stab}}\approx4.762174.
+\]
+The last boundary is derived below; Figure~\ref{fig:boundaries} displays the root diagnostics. The inequalities above prove global applicability of the coercivity results, not just validity at sampled states.
+
+\begin{proposition}[Local spectral boundary is a different question]\label{prop:local}
+At the root the active resolvent derivative has trace $(a+b+tS)/(1+t^2)>0$ and determinant $ab/(1+t^2)>0$ for every nonnegative strength. It is positive stable at every finite strength. The active Cayley derivative is positive stable exactly for
+\begin{equation}\label{eq:stability}
+ 0\leq\theta<\Theta_{\mathrm C,\mathrm{stab}}
+ =\frac4S\frac{S+\sqrt{S^2+(a+b)^2}}{a+b}.
+\end{equation}
+For larger strengths, the root of the mean ODE $\dot x=-B_{\mathrm C,\theta}(x)F(x)$ is locally unstable.
+\end{proposition}
+\begin{proof}
+The resolvent identities follow by multiplying its active block by $J_S$. A real two-by-two matrix is positive stable if and only if its trace and determinant are positive. For Cayley, the determinant is $ab$, while the trace is
+\[
+ \frac{(1-\zeta^2)(a+b)+2\zeta S}{1+\zeta^2},\qquad \zeta=\theta S/4.
+\]
+Its positive zero is \eqref{eq:stability}. Beyond this zero both active eigenvalues have negative real part, so the mean ODE has an unstable active linearization. Inactive eigenvalues remain $a>0$. At equality the active linearization has purely imaginary eigenvalues; no nonlinear stability conclusion is asserted there. For every fixed strength with positive-stable derivative, sufficiently small fixed outer Euler steps are locally stable. Above the Cayley spectral boundary, every positive Euler step is locally unstable in an active direction.
+\end{proof}
+
+Thus negative Euclidean radial drift is not itself a dynamical divergence example. The resolvent supplies an explicit counterexample to that inference; its common weighted metric certifies convergence beyond the Euclidean boundary. The Cayley spectral calculation supplies a genuine local instability example, but not a claim that all nonlinear trajectories diverge.
+
+\textbf{Exact rational witness.} In the one-dimensional transverse subfamily with $h(z)=z$, $a=4$, $b=s=1$, $u(y)=20\tanh(y/20)$, choose $\theta=5$ and $e=(-1,1)$. At the root,
+\[
+ \begin{gathered}
+ J=\begin{pmatrix}4&1\\0&1\end{pmatrix},\qquad
+ K=\tfrac12\begin{pmatrix}0&1\\-1&0\end{pmatrix},\\
+ e^T(I+5K)^{-1}Je=-\frac4{29},\qquad
+ e^T\operatorname{diag}(4,1)(I+5K)^{-1}Je=\frac{62}{29}.
+ \end{gathered}
+\]
+These are limits after division by $\varepsilon^2$ at states $\varepsilon e$. They certify Euclidean failure and a positive weighted direction in the same model; Theorem~\ref{thm:weighted} supplies the global weighted statement.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{boundaries.pdf}
+\caption{Root diagnostics for \eqref{eq:example}. The ``radial margin'' curves are eigenvalues of the symmetric root derivative, not the best global coercivity constants. Their zero crossings locate the proved exact boundaries. The weighted curve uses $W$ and therefore has a different normalization.}\label{fig:boundaries}
+\end{figure}
+

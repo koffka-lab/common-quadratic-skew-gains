@@ -1,0 +1,24 @@
+27 November 2026
+
+The Editors
+Differential Equations and Dynamical Systems
+
+Dear Editors,
+
+Please consider my manuscript, "Common quadratic metrics and sharp strength bounds for state-dependent skew gains", as an Original Research article in Differential Equations and Dynamical Systems.
+
+The paper studies quadratic stability certificates for triangular nonlinear aggregates with state-dependent rotating skew gains. It characterizes the full constant-metric cone common to every finite resolvent-strength window under explicit periodicity, spanning and root-saturation hypotheses. It also gives exact finite-window block-metric conditions and an inverse-square-root description of the contraction of their admissible ratios.
+
+A separate radial update inequality yields a sufficient explicit-Euler step bound independent of gain strength. The analysis covers bounded schedules and certain growing deterministic or predictable stochastic schedules through an accumulated-drift condition. Exact Euclidean certificate boundaries and translated-interaction examples distinguish metric failure, loss of uniform radial coercivity and actual local instability.
+
+The contribution is a theoretical nonlinear-stability analysis, with symbolic and numerical checks supplied for reproducibility. It does not claim an acceleration or covariance advantage over existing skew adjustments. The paper fits the journal's scope in differential equations and dynamical systems theory.
+
+The manuscript and editable sources accompany this submission package. Code, synthetic input settings and generated results are in the private repository https://github.com/koffka-lab/common-quadratic-skew-gains, version v5.0.0-deds. Access is available on request from me; supporting materials will be made public upon publication. Funding, competing-interest and AI-assistance statements are included in the manuscript.
+
+Thank you for considering the manuscript.
+
+Yours sincerely,
+Dr. Koffka Khan
+Department of Computing and Information Technology
+The University of the West Indies, St. Augustine
+koffka.khan@sta.uwi.edu

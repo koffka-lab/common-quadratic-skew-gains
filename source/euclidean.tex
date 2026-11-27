@@ -1,0 +1,74 @@
+\section{Exact Euclidean strength boundaries}\label{sec:euclidean}
+
+In this section assume $0<S<2\sqrt{ab}$. Say that a strength is \emph{Euclidean-admissible} if there is an $\alpha_\theta>0$ such that
+\begin{equation}\label{eq:uniform}
+ x^TB_\theta(x)F(x)\geq\alpha_\theta\norm x^2\quad\hbox{for every }x.
+\end{equation}
+This is root-directed radial coercivity; it is weaker than pairwise strong monotonicity of $B_\theta F$.
+
+If $a\ne b$, set $d=a-b$ and
+\begin{equation}\label{eq:tau}
+ \tau_* =\frac{S(a+b)+2\sqrt{ab\{S^2+d^2\}}}{d^2},\quad
+ \TR=\frac{2\tau_*}{S},\quad
+ \TC=\frac4S\frac{\tau_*}{1+\sqrt{1+\tau_*^2}}.
+\end{equation}
+If $a=b$, set $\TR=+\infty$ and $\TC=4/S$.
+
+\begin{theorem}[Exact resolvent interval]\label{thm:res}
+For every aggregate satisfying Section~\ref{sec:model} and $0<S<2\sqrt{ab}$, the resolvent is Euclidean-admissible exactly for
+\[
+                         0\leq\theta<\TR.
+\]
+If $\TR<\infty$, at $\theta=\TR$ no strictly positive uniform constant is possible; for every $\theta>\TR$, arbitrarily close to the root there are states with $x^TB_{\mathrm R,\theta}F(x)<0$.
+\end{theorem}
+\begin{proof}
+Let
+\begin{equation}\label{eq:delta}
+ \delta(\theta)=\min\left\{4ab-S^2,\;
+ 4ab-S^2+\theta S^2(a+b)-\frac{\theta^2S^2(a-b)^2}{4}\right\}.
+\end{equation}
+For fixed $R$, $D(R,\theta Q/2)$ is concave in $Q\in[0,R]$, so its minimum is at an endpoint. The endpoints are $4ab-R^2$ and $4ab+R^2[-1+\theta(a+b)-\theta^2(a-b)^2/4]$. Minimizing those over $0\leq R\leq S$ gives the lower bound $\delta(\theta)$. It is positive precisely on the stated interval: when $a\ne b$, the positive root of the second expression is \eqref{eq:tau}; when $a=b$, its value is increasing with $\theta$ and the first expression is positive.
+
+The active numerator has leading diagonal entry $a>0$, positive determinant and trace at most $a+b+\theta S^2/2$. For a positive-definite two-by-two matrix $M$, $\lambda_{\min}(M)\geq\det M/\operatorname{tr}M$. Together with \eqref{eq:radial}, this proves \eqref{eq:uniform} with, for example,
+\begin{equation}\label{eq:alpha}
+ \alpha_{\mathrm R}(\theta)=\min\left\{a,\;
+ \frac{\delta(\theta)}{4[1+(\theta S/2)^2](a+b+\theta S^2/2)}\right\}>0.
+\end{equation}
+The value of this bound need not be optimal; its strict-positivity interval is exact.
+
+At the root, $q=r=s$ and $\norm{v(0)}=V$. The derivative of $B(x)F(x)$ is $B(0)DF(0)$ because $F(0)=0$. Its active part is $(I+\theta K_S)^{-1}J_S$. At $\TR$ the symmetric determinant is zero; above it the determinant is negative. If $e$ is a corresponding unit zero or negative quadratic direction, then
+\[
+ \lim_{\varepsilon\to0}\frac{(\varepsilon e)^TB(\varepsilon e)F(\varepsilon e)}{\varepsilon^2}
+ =e^TB(0)DF(0)e.
+\]
+This excludes a positive uniform constant at the boundary and gives negative radial states above it. The assumption $\norm{v(0)}=V$ is essential for this matching necessity. Without it, the same sufficient bound need not be sharp for a particular field.
+\end{proof}
+
+\begin{theorem}[Exact Cayley interval]\label{thm:cay}
+Under the same assumptions, the Cayley gain is Euclidean-admissible exactly for $0\leq\theta<\TC$. A zero quadratic direction occurs in the root linearization at the boundary, and negative radial states occur arbitrarily near the root at every larger strength.
+\end{theorem}
+\begin{proof}
+Put $\zeta=\theta Q/4$. The active Cayley block is
+\[
+ C=\begin{pmatrix}c&-d_c\\d_c&c\end{pmatrix},\qquad
+ c=\frac{1-\zeta^2}{1+\zeta^2},\quad d_c=\frac{2\zeta}{1+\zeta^2}.
+\]
+For $\theta<4/S$, $c>0$, and its radial quadratic form is $c$ times the numerator in \eqref{eq:radial} with
+\[
+ t=\frac{d_c}{c}=\frac{\theta Q/2}{1-\theta^2Q^2/16}
+ \leq\frac{\beta Q}{2}\leq\frac{\beta R}{2},\qquad
+ \beta=\frac{\theta}{1-(\theta S/4)^2}.
+\]
+Concavity of \eqref{eq:det} in $t$ bounds its value below by $\delta(\beta)$. For $a\ne b$, the condition $\beta<\TR$ is equivalent to $\theta<\TC$. For $a=b$, $D(R,t)=4a^2-R^2+4atR>0$ for all $t\geq0$, so every $\theta<4/S$ is admitted. Compact bounds on $c$, $t$ and the trace give a positive uniform constant. Explicitly one may use
+\[
+ \alpha_{\mathrm C}(\theta)=\min\left\{a,
+ \frac{c_{\min}\delta(\beta)}{4(a+b+\beta S^2/2)}\right\},\qquad
+ c_{\min}=\frac{1-(\theta S/4)^2}{1+(\theta S/4)^2}.
+\]
+At the root, for $\theta<4/S$, the effective $t$ increases strictly from zero to infinity. Thus the first loss of positive definiteness occurs at the stated boundary. At $\theta=4/S$, the active symmetric matrix is $\left(\begin{smallmatrix}0&(a-b)/2\\(a-b)/2&S\end{smallmatrix}\right)$; this is indefinite if $a\ne b$ and singular if $a=b$. At every $\theta>4/S$ its first diagonal entry is $ca<0$. The same near-root limit as in Theorem~\ref{thm:res} proves necessity throughout.
+\end{proof}
+
+\begin{remark}[SGA overlap and excluded claims]
+The SGA active block is $\left(\begin{smallmatrix}1&-t\\t&1\end{smallmatrix}\right)$, with the same numerator as \eqref{eq:radial}, and is the identity on the inactive space. Its Euclidean-admissible interval on this family is therefore exactly the resolvent interval. The result is not a larger-strength guarantee relative to SGA. The resolvent's nonexpansiveness supplies a convenient noise bound, but it does not imply smaller asymptotic covariance or faster convergence.
+\end{remark}
+

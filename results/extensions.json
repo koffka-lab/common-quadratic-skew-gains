@@ -1,0 +1,43 @@
+{
+  "symbolic_identities": 4,
+  "random_parameter_cases": 1200,
+  "admissible_cases": 546,
+  "inadmissible_endpoint_witnesses": 654,
+  "interior_sector_checks": 54600,
+  "min_finite_window_slack": 1.7530219446120973e-05,
+  "max_radial_update_ratio_to_bound": 0.8923034963940106,
+  "endpoint_precision_digits": 70,
+  "max_boundary_polynomial_residual": "6.60891515104881992824137661961512217933779222019948169653072687361699e-63",
+  "euler": {
+    "steps": 10000,
+    "beta0": 0.7218254069479775,
+    "C_star": 94.91701183540955,
+    "step_upper_bound": 0.021071038387387202,
+    "step_used": 0.018963934548648483,
+    "max_energy_increase": -1.1506777881414701e-167,
+    "final_energy": {
+      "fixed_0": 2.947832800795289e-166,
+      "fixed_8": 1.0166125056803921e-41,
+      "switch_0_80": 1.4228559694832468e-82,
+      "growing_sqrt": 0.0005020691331018212
+    },
+    "unstable_root_radius_step_0_6": 1.4
+  },
+  "growing_sa": {
+    "paths": 256,
+    "steps": 10000,
+    "noise_sd": 0.2,
+    "step": ".15/(1+n/200)^.7",
+    "predictable_strength": "2*(1+n/200)^.1 * (.5+.5*indicator(norm(x)>1))",
+    "final_mse": 0.0002512627432081527
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "matplotlib": "3.10.8",
+    "seed": 20261127,
+    "device": "CPU"
+  }
+}

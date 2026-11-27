@@ -1,0 +1,47 @@
+\section{Stochastic approximation with variable strengths}\label{sec:sa}
+\begin{corollary}[Predictable stochastic approximation]\label{cor:sa}
+Let $(\mathcal F_n)$ be a filtration, with $x_n$ and the chosen strength $\theta_n$ measurable with respect to $\mathcal F_n$. This sigma-field contains the history available before the next innovation $\xi_{n+1}$, which is $\mathcal F_{n+1}$-measurable. Consider
+\[
+ x_{n+1}=x_n-\gamma_nB_{\mathrm R,\theta_n}(x_n)
+                  [F(x_n)+\xi_{n+1}].
+\]
+Assume $\E\norm{x_0}^2<\infty$, $\E[\xi_{n+1}\mid\mathcal F_n]=0$,
+$\E[\norm{\xi_{n+1}}^2\mid\mathcal F_n]\leq\sigma^2+c\norm{x_n}^2$,
+deterministic $\gamma_n>0$ with $\sum_n\gamma_n=\infty$, $\sum_n\gamma_n^2<\infty$, and $\theta_n\in[0,\Theta]$ almost surely for some fixed finite $\Theta$. Here ``predictable strength'' means selected using $\mathcal F_n$ before $\xi_{n+1}$ is observed. Under $S<2b$, $x_n\to0$ almost surely and in mean square. No convergence of $\theta_n$ is required.
+\end{corollary}
+\begin{proof}
+Use $\norm{F(x)}\leq L_0\norm x$ from \eqref{eq:growth} and $\norm{B_{\mathrm R,\theta}}_2\leq1$. Let $V_n=x_n^TWx_n$, $w_{\min}=\min(a,b)$, $w_{\max}=\max(a,b)$, and $c_\Theta=\beta_0/[1+(\Theta S/2)^2]$. The gain $B_{\mathrm R,\theta_n}(x_n)$ is $\mathcal F_n$-measurable, so conditional expansion and the martingale property yield
+\[
+ \E[V_{n+1}\mid\mathcal F_n]
+ \leq (1+A\gamma_n^2)V_n
+       -\frac{2c_\Theta}{w_{\max}}\gamma_n V_n
+       +w_{\max}\sigma^2\gamma_n^2,
+ \quad A=\frac{w_{\max}(L_0^2+c)}{w_{\min}}.
+\]
+The almost-supermartingale theorem \cite{rs} gives a finite almost-sure limit of $V_n$ and $\sum_n\gamma_nV_n<\infty$. Since $\sum_n\gamma_n=\infty$, that limit is zero. Taking expectations gives a scalar recursion $m_{n+1}\leq(1-d\gamma_n+A\gamma_n^2)m_n+C\gamma_n^2$ with $d>0$. Eventually $A\gamma_n^2\leq d\gamma_n/2$; the product of the resulting contraction factors tends to zero and their summable forcing tends to zero. Hence $m_n\to0$, and norm equivalence gives mean-square convergence. This proof is standard once the structural drift bound is available.
+\end{proof}
+
+Estimating $K$ from the same innovation requires a separate argument establishing conditional unbiasedness. Bounded predictable SGA strengths give the same qualitative convergence conclusion: use its weighted drift bound and $\norm{I-\theta K}_2^2\leq1+(\Theta S/2)^2$ in the second-moment term.
+
+\begin{theorem}[Stochastic convergence under a growing strength envelope]\label{thm:sagrowing}
+Retain the aggregate, initial-moment and innovation hypotheses of Corollary~\ref{cor:sa}, with $S<2b$. Let $\Theta_n\geq0$ be a deterministic finite envelope and choose any $\mathcal F_n$-measurable $\theta_n\in[0,\Theta_n]$. Suppose the deterministic steps satisfy
+\begin{equation}\label{eq:saclock}
+ \sum_n\gamma_n^2<\infty,\qquad
+ \sum_n\frac{\gamma_n}{1+(\Theta_nS/2)^2}=\infty.
+\end{equation}
+Then $x_n\to0$ almost surely and in mean square. In particular, for $\gamma_n=g(n+1)^{-\alpha}$ and $\Theta_n=D(n+1)^r$, $g,D>0$, the sufficient range is
+\[
+             \tfrac12<\alpha\leq1,\qquad 0\leq r\leq(1-\alpha)/2.
+\]
+\end{theorem}
+\begin{proof}
+Resolvent nonexpansiveness leaves the constants $A$ and $C=w_{\max}\sigma^2$ in the conditional second-moment bound independent of $\Theta_n$. With $d_n=2c(\Theta_n)/w_{\max}$, that bound becomes
+\[
+ \E[V_{n+1}\mid\mathcal F_n]\leq
+ (1+A\gamma_n^2)V_n-d_n\gamma_n V_n+C\gamma_n^2.
+\]
+The almost-supermartingale theorem implies convergence of $V_n$ and finiteness of $\sum_n d_n\gamma_n V_n$ almost surely. Condition~\eqref{eq:saclock} forces its limit to be zero. To obtain mean-square convergence without an unjustified uniform-integrability step, apply the same almost-supermartingale lemma to the deterministic sequence $m_n=\E V_n$: its recursion implies a finite limit and $\sum_n d_n\gamma_n m_n<\infty$. Hence $m_n\to0$. The power-law range follows from $\sum(n+1)^{-2\alpha}<\infty$ and $\sum(n+1)^{-\alpha-2r}=\infty$ (with a constant denominator when $r=0$).
+\end{proof}
+
+The envelope is a sufficient way of retaining an infinite accumulated drift while the squared steps remain summable. Its failure is not an instability test. The deterministic fixed-step result in Theorem~\ref{thm:euler} does not imply stochastic convergence to a point under persistent additive noise and a fixed step.
+

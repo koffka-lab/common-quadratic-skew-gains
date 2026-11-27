@@ -1,0 +1,44 @@
+\section{Implementation and reproducible checks}\label{sec:verification}
+The resolvent can be applied without forming a dense matrix. For $f=(f_z,f_y)$, set $k=qv/2$ and $g=(I+\theta K)^{-1}f$. Solving the block equations gives
+\begin{equation}\label{eq:implementation}
+ g_y=\frac{f_y+\theta k^Tf_z}{1+\theta^2\norm k^2},\qquad
+ g_z=f_z-\theta k g_y.
+\end{equation}
+Once $q$ and $v$ are available, this requires $O(p)$ arithmetic operations and storage, excluding evaluation of $\nabla h$; it is not a bit-complexity bound.
+
+The supplied scripts check twelve symbolic identities and the exact rational witness, then screen sector tuples, nonlinear states and explicit failure directions in floating-point arithmetic. Dense and rank-two resolvent evaluations agree to a recorded relative discrepancy of at most $2.48\times10^{-15}$. A finite grid also checks the translated-interaction bound; its smallest sampled radial ratio is about $0.1055$, above the proved uniform bound $1/37$. Figure~\ref{fig:saturation} distinguishes sampled values from the analytical bound. Exact identity checks are not formal verification of the complete proofs, and finite screens neither establish the universal inequalities nor determine all-state infima.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{root_saturation.pdf}
+\caption{Translated interaction with $a=4$, $b=s=U=V=1$ and support $[10,12]$. The vertical line is the exact threshold for root-saturated fields with the same constants, not a boundary for this field. Positive global coercivity through strength $12$ follows from Proposition~\ref{prop:translated}.}\label{fig:saturation}
+\end{figure}
+
+Stochastic diagnostics use Gaussian innovations and diminishing steps, with fixed strengths $0$, $2$, $8$, or deterministic switching between $0$ and $8$. All policies satisfy Corollary~\ref{cor:sa}, including the nonconvergent strength schedule. Common innovations are used across policies. These trajectories illustrate the hypotheses; they do not establish almost-sure convergence or support a performance ranking. The private repository listed in the Data and code availability statement supplies full settings, sample counts, fixed seeds, software versions, raw outputs and reproduction commands. All calculations use a CPU; no external data are required.
+
+\subsection{Finite-window boundaries and discretization checks}
+The extended checks use 1,200 parameter cases with varying curvature, coupling, block ratio and strength bound, including equal-curvature cases and zero-width windows. The 546 cases satisfying both endpoint tests pass 54,600 interior sector checks against~\eqref{eq:finiteconstant}; the smallest sampled slack is $1.75\times10^{-5}$. The other 654 cases have a nonpositive eigenvalue in at least one endpoint root test. This is an implementation cross-check of the exact criterion, not a statistical estimate of the fraction of feasible metrics.
+
+Four additional symbolic identities independently construct the weighted determinant, its endpoint specialization, the resolvent norm identity and the normalized-ratio polynomial. Endpoint evaluations at 70 decimal digits have a maximum polynomial residual below $6.7\times10^{-63}$. Table~\ref{tab:finite} and Figure~\ref{fig:finite} illustrate Corollary~\ref{cor:collapse} for the rotating example. All interval endpoints are excluded. The displayed width scaling uses the full two-root interval before the zero-strength cutoff; at large strengths the cutoff is inactive.
+\begin{table}[htbp]
+\centering
+\caption{Exact block-ratio intervals, rounded for display, for $a=4$, $b=1$, $S=\sqrt{17}/4$. The normalized ratio is $\eta=ka/b$.}\label{tab:finite}
+\begin{tabular}{rrrr}\toprule
+$\Theta$&Lower endpoint&Upper endpoint&$(\eta_+-\eta_-)\sqrt{\Theta}$\\\midrule
+8&0.265625&2.511307&6.469519\\
+64&0.674208&1.391968&5.742077\\
+1,024&0.913491&1.090430&5.662061\\
+1,000,000&0.997174&1.002830&5.656860\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{finite_window.pdf}
+\caption{Block-metric freedom on finite strength windows. The ratio tends to one, and the full root-interval width multiplied by $\sqrt{\Theta}$ tends to $2\sqrt8$ for $b=1$.}\label{fig:finite}
+\end{figure}
+
+For the rotating example, $\beta_0\approx0.7218254$ and $C_*\approx94.91701$, so Theorem~\ref{thm:euler} permits every fixed step below $0.02107104$. We use $\gamma=0.01896393$ for 10,000 iterations from $(2,-1.5,2)$. The schedules are fixed strengths $0$ and $8$, switching between $0$ and $80$ every 25 iterations, and $\theta_n=\sqrt{n+1}$. Every computed step satisfies the quantitative energy-decrease inequality within relative floating-point tolerance $10^{-12}$. Figure~\ref{fig:euler} shows that the growing schedule can be substantially slower despite satisfying the convergence condition; its final energy is approximately $5.02\times10^{-4}$. No acceleration claim follows from the common step restriction. As an explicit excessive-step diagnostic, the root-saturated subfamily $a=4$, $b=s=V=1$ at strength zero and outer step $0.6$ has Euler spectral radius $1.4$. Thus unrestricted outer steps would be invalid, although this example does not establish optimality of $2/C_*$.
+\begin{figure}[htbp]
+\centering\includegraphics[width=.93\textwidth]{euler_schedules.pdf}
+\caption{Deterministic quadratic energy under one sufficient Euler step. The slowly growing schedule retains a divergent drift sum but has a much slower observed decrease. These trajectories illustrate, rather than prove, the schedule theorem.}\label{fig:euler}
+\end{figure}
+
+A separate stochastic diagnostic uses 256 trajectories, 10,000 steps, Gaussian innovations with standard deviation $0.2$, and $\gamma_n=0.15/(1+n/200)^{0.7}$. The envelope is $\Theta_n=2(1+n/200)^{0.1}$; the selected strength is $\Theta_n(1+\mathbf1_{\{\norm{x_n}>1\}})/2$, chosen before the next innovation. Here $0.7+2(0.1)<1$, so Theorem~\ref{thm:sagrowing} applies. The final empirical mean squared norm is $2.51\times10^{-4}$. This finite sample does not estimate an asymptotic rate or establish almost-sure convergence.

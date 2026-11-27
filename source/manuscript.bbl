@@ -1,0 +1,79 @@
+\begin{thebibliography}{9}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Boyd et~al.(1994)Boyd, El~Ghaoui, Feron, and Balakrishnan]{boyd}
+Stephen Boyd, Laurent El~Ghaoui, Eric Feron, and Venkataramanan Balakrishnan.
+\newblock \emph{Linear Matrix Inequalities in System and Control Theory},
+  volume~15 of \emph{Studies in Applied Mathematics}.
+\newblock SIAM, Philadelphia, 1994.
+\newblock URL \url{https://web.stanford.edu/~boyd/lmibook/}.
+
+\bibitem[Brice\~no Arias and Davis(2018)]{briceno}
+Luis~M. Brice\~no Arias and Damek Davis.
+\newblock Forward-backward-half forward algorithm for solving monotone
+  inclusions.
+\newblock \emph{SIAM Journal on Optimization}, 28\penalty0 (4):\penalty0
+  2839--2871, 2018.
+\newblock \doi{10.1137/17M1120099}.
+
+\bibitem[Cerd\'an et~al.(2018)Cerd\'an, Guerrero, Mar\'in, and Mas]{cerdan}
+J.~Cerd\'an, D.~Guerrero, J.~Mar\'in, and J.~Mas.
+\newblock Preconditioners for nonsymmetric linear systems with low-rank
+  skew-symmetric part.
+\newblock \emph{Journal of Computational and Applied Mathematics},
+  343:\penalty0 318--327, 2018.
+\newblock \doi{10.1016/j.cam.2018.04.023}.
+
+\bibitem[Cheng et~al.(2003)Cheng, Guo, and Huang]{cheng}
+Daizhan Cheng, Lei Guo, and Jie Huang.
+\newblock On quadratic {Lyapunov} functions.
+\newblock \emph{IEEE Transactions on Automatic Control}, 48\penalty0
+  (5):\penalty0 885--890, 2003.
+\newblock \doi{10.1109/TAC.2003.811274}.
+
+\bibitem[Gurvits and Samorodnitsky(2005)]{gurvits}
+Leonid Gurvits and Alex Samorodnitsky.
+\newblock A note on common quadratic {Lyapunov} functions for linear
+  inclusions: Exact results and open problems.
+\newblock In \emph{Proceedings of the 44th IEEE Conference on Decision and
+  Control, and the European Control Conference}, pages 2350--2355. IEEE, 2005.
+\newblock \doi{10.1109/CDC.2005.1582513}.
+
+\bibitem[Kushner and Yin(2003)]{kushner}
+Harold~J. Kushner and G.~George Yin.
+\newblock \emph{Stochastic Approximation and Recursive Algorithms and
+  Applications}.
+\newblock Springer, New York, 2 edition, 2003.
+\newblock \doi{10.1007/b97441}.
+
+\bibitem[Letcher et~al.(2019)Letcher, Balduzzi, Racani\`ere, Martens, Foerster,
+  Tuyls, and Graepel]{letcher}
+Alistair Letcher, David Balduzzi, S\'ebastien Racani\`ere, James Martens, Jakob
+  Foerster, Karl Tuyls, and Thore Graepel.
+\newblock Differentiable game mechanics.
+\newblock \emph{Journal of Machine Learning Research}, 20\penalty0
+  (84):\penalty0 1--40, 2019.
+\newblock URL \url{https://jmlr.org/papers/v20/19-008.html}.
+
+\bibitem[Robbins and Siegmund(1971)]{rs}
+Herbert Robbins and David Siegmund.
+\newblock A convergence theorem for non negative almost supermartingales and
+  some applications.
+\newblock In Jagdish~S. Rustagi, editor, \emph{Optimizing Methods in
+  Statistics}, pages 233--257. Academic Press, 1971.
+\newblock \doi{10.1016/B978-0-12-604550-5.50015-8}.
+
+\bibitem[Sunehag et~al.(2009)Sunehag, Trumpf, Vishwanathan, and
+  Schraudolph]{sunehag}
+Peter Sunehag, Jochen Trumpf, S.~V.~N. Vishwanathan, and Nicol Schraudolph.
+\newblock Variable metric stochastic approximation theory.
+\newblock In \emph{Proceedings of the Twelfth International Conference on
+  Artificial Intelligence and Statistics}, volume~5 of \emph{Proceedings of
+  Machine Learning Research}, pages 560--566. PMLR, 2009.
+\newblock URL \url{https://proceedings.mlr.press/v5/sunehag09a.html}.
+
+\end{thebibliography}

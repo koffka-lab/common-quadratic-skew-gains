@@ -1,0 +1,76 @@
+REPRODUCIBILITY - NARWA SKEW GAINS, RELEASE 4.0
+
+The scientific verification scripts and supplied numerical data from the
+previous release are retained unchanged. A clean CPU rerun on 9 November 2026
+reproduced all 663 CSV data rows byte-for-byte and all scientific JSON scalar
+values exactly. The nonlinear ODE stability interpretation is derived from
+the existing weighted estimate; no new empirical study is claimed.
+
+ENVIRONMENT AND COMMANDS
+Python 3.12.14; CPU. Package versions are pinned in requirements.txt:
+NumPy 2.3.5, SciPy 1.17.0, SymPy 1.14.0, Matplotlib 3.10.8.
+From the unpacked archive root:
+  python3 -m pip install -r requirements.txt
+  python3 code/run_all.py
+To rebuild the manuscript PDF from the complete package with pdflatex and bibtex:
+  python3 code/build_pdfs.py
+TeX requirements and class licensing are described in README.txt.
+
+EXACT CHECKS
+code/verify_base.py checks seven symbolic identities and the rational root
+witness: Euclidean value -4/29 and weighted value 62/29, using the direction
+(-1,1), a=4, b=S=1 and theta=5.
+code/verify_metric_rigidity.py checks five additional symbolic identities
+concerning projection compatibility, the root metric determinant and the
+fixed-direction inactive coordinate. Thus twelve symbolic identities are
+recorded in total. These checks are not formal verification of complete proofs.
+
+FLOATING-POINT SCREENS
+The base script checks 27,200 sector tuples, including equal-curvature cases,
+and 500 negative root eigenvalues above the analytical boundaries. It also
+checks 5,000 nonlinear states of the rotating example.
+The metric script checks 1,000 states in each transverse dimension p=2,3,5.
+The largest recorded dense-versus-rank-two relative discrepancy over these
+checks is 2.4769340298686435e-15.
+Five explicit failure examples test mixed transverse-longitudinal metric terms,
+unequal transverse weights, transverse off-diagonal terms, an incorrect block
+ratio, or coupling above 2b. Their matrices, states, strengths and values are
+recorded in results/metric_rigidity.json.
+
+The translated-interaction screen uses a=4, b=s=U=V=1 and support [10,12].
+It evaluates 61 strengths on [0,12], 201 z values on [8,14] and 201 y values on
+[-10,10], giving 2,464,461 points. The minimum sampled radial ratio is
+0.10552109753635736; the analytically proved uniform bound is 1/37. The
+root-saturated threshold for the same constants is 3.9220245868163377.
+Finite screens do not certify unsampled states or determine exact infima.
+
+STOCHASTIC ILLUSTRATION
+The rotating example has a=4, b=1, s=1, U=20 and
+h(z)=z1+(1/4)sin(z2), giving S=sqrt(17)/4.
+Each of four policies uses 512 trajectories and 10,000 iterations, independent
+Gaussian innovations with coordinate standard deviation 0.2, and step size
+0.15/(1+n/200)^0.7. Strengths are 0, 2, 8, or alternate between 0 and 8 in blocks
+of 50 steps. Common innovations are used across policies. The switching rule is
+deterministic, bounded and nonconvergent. The run illustrates the convergence
+hypotheses; it is not a tuned performance benchmark or a proof of convergence.
+
+SEEDS AND OUTPUTS
+Base script seed: 20261102. Metric script seed: 20261103.
+results/verification.json - base exact checks, screens, trajectories, environment
+results/metric_rigidity.json - metric identities, witnesses and translated screen
+results/root_boundaries.csv - root diagnostic curves
+results/root_saturation.csv - translated-field screen and proved bounds
+results/sa_mse.csv - sampled mean-squared errors by policy
+figures/ - vector plots and PNG previews, including retained stochastic curves
+
+Running the scripts overwrites their generated outputs. Numerical last digits,
+elapsed times and plotting/PDF metadata can vary by platform. SHA256SUMS.txt
+identifies the supplied release; bit-for-bit regeneration is not promised.
+
+REVIEWER ACCESS
+Provide NARWA_Skew_Gains_Reproducibility_v4.zip as supplementary software/material.
+The computational supplement is self-contained apart from the documented
+Python dependencies. The LaTeX source archive is supplied separately as
+manuscript source and needs the documented TeX dependencies. No
+external dataset, private account, API credential or GPU service is needed.
+No journal upload, public repository or DOI is claimed by this release.

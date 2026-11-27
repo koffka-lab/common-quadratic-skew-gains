@@ -1,0 +1,70 @@
+\section{Exact block metrics on a finite strength window}\label{sec:finite}
+The all-window result leaves a different design question: how much freedom is available when the largest strength is specified? We solve that question exactly within the rotation-invariant block class. No periodicity or spanning assumption is needed in this section. Root saturation is retained for necessity.
+
+\begin{theorem}[Finite-window block cone]\label{thm:finite}
+Assume Section~\ref{sec:model}, and fix $0\leq\Theta<\infty$. For $\rho,\kappa>0$, put $H=\operatorname{diag}(\rho I_p,\kappa)$ and $k=\kappa/\rho$. Define
+\begin{align}
+ P_0(k)&=4kab-S^2,\\
+ P_\Theta(k)&=4kab-S^2+\Theta S^2(ka+b)
+       -\frac{\Theta^2S^2}{4}(ka-b)^2.\label{eq:finitepoly}
+\end{align}
+There is a constant $c>0$ such that $x^THG_\theta(x)\geq c\norm x^2$ for every state and every $\theta\in[0,\Theta]$ if and only if
+\begin{equation}\label{eq:finitecriterion}
+                    P_0(k)>0,\qquad P_\Theta(k)>0.
+\end{equation}
+When these inequalities hold, let $m=\min\{4kab,P_0(k),P_\Theta(k)\}$. An explicit sufficient constant is
+\begin{equation}\label{eq:finiteconstant}
+ c=\rho\min\left\{a,
+ \frac{m}{4[1+(\Theta S/2)^2](a+kb+k\Theta S^2/2)}\right\}.
+\end{equation}
+Without root saturation, the same inequalities and constant remain sufficient.
+\end{theorem}
+\begin{proof}
+Divide the active weighted numerator by $\rho$. Its symmetric matrix is
+\[
+ A_k(R,t)=\begin{pmatrix}
+ a&[R+t(ka-b)]/2\\
+ [R+t(ka-b)]/2&k(b+tR)
+ \end{pmatrix}.
+\]
+Four times its determinant is
+\[
+ P(R,t;k)=4kab-R^2+2tR(ka+b)-t^2(ka-b)^2.
+\]
+For fixed $R$, this is concave in $t\in[0,\Theta R/2]$. At the endpoints it equals $4kab-R^2$ and
+\[
+ 4kab+R^2[-1+\Theta(ka+b)-\Theta^2(ka-b)^2/4].
+\]
+Both are affine in $R^2\in[0,S^2]$, so their minimum is at least $m$. The trace of $A_k$ is at most $a+kb+k\Theta S^2/2$. Its leading diagonal entry is positive; the determinant-to-trace bound and the divisor $1+t^2$ prove~\eqref{eq:finiteconstant}. The inactive contribution is $\rho a\norm{z_\perp}^2$.
+
+For necessity take the root limit in every direction at strengths $0$ and $\Theta$. Root saturation makes the corresponding determinant numerators exactly $P_0(k)$ and $P_\Theta(k)$. A strictly positive uniform radial constant requires both root matrices to be positive definite. This proves necessity, including exclusion of equality at either endpoint. A negative endpoint polynomial produces negative radial values arbitrarily near the root; a zero polynomial only excludes a strictly positive uniform constant.
+\end{proof}
+
+\begin{corollary}[Quantitative collapse of the block cone]\label{cor:collapse}
+Suppose $0<S<2b$. Normalize the block ratio by $\eta=ka/b$, and put $T=\Theta S/2>0$. Set
+\[
+ A_T=T^2b^2,\qquad B_T=4b^2+2TSb,\qquad
+ C_T=4b^2-S^2+4TSb.
+\]
+The exact admissible interval is
+\begin{equation}\label{eq:etainterval}
+ \max\{S^2/(4b^2),\eta_-(T)\}<\eta<\eta_+(T),\qquad
+ \eta_\pm(T)=1+\frac{B_T\pm\sqrt{B_T^2+4A_TC_T}}{2A_T}.
+\end{equation}
+As $\Theta\to\infty$, its endpoints satisfy
+\begin{equation}\label{eq:collapse}
+ \eta_\pm=1\pm\sqrt{\frac{8}{b\Theta}}+O(\Theta^{-1}).
+\end{equation}
+Thus the ratio interval collapses to the canonical metric at order $\Theta^{-1/2}$. This is an exact asymptotic for the stated block class, not an estimate for all symmetric metrics.
+\end{corollary}
+\begin{proof}
+Writing $\eta=1+d$ in $P_\Theta$ gives $C_T+B_Td-A_Td^2$. Since $C_T>0$, its two roots have opposite signs in $d$, and positivity holds strictly between them. The other endpoint condition is $\eta>S^2/(4b^2)$. In the root formula $B_T=2SbT+O(1)$ and $C_T=4SbT+O(1)$, so
+\[
+ \frac{\sqrt{B_T^2+4A_TC_T}}{2A_T}
+ =2\sqrt{S/b}\,T^{-1/2}+O(T^{-3/2}),\qquad
+ \frac{B_T}{2A_T}=O(T^{-1}).
+\]
+Substitution of $T=\Theta S/2$ proves~\eqref{eq:collapse}. Because $S^2/(4b^2)<1$, the lower cutoff is eventually inactive.
+\end{proof}
+
+Taking $k=1$ recovers the Euclidean resolvent interval. Taking $k=b/a$ cancels the quadratic term in~\eqref{eq:finitepoly} and recovers the all-strength weighted bound. The open neighbourhood in Remark~\ref{rem:finitewindow} applies to arbitrary symmetric perturbations but is only sufficient; the present exact ratio calculation explains why its $O(\Theta^{-2})$ radius is conservative in block directions. All endpoint claims concern strict radial certification, not instability of the nonlinear system.

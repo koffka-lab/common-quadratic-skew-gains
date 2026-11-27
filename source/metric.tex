@@ -1,0 +1,136 @@
+\section{Characterization of all constant quadratic metrics}\label{sec:metric}
+Write $G_\theta(x)=B_{\mathrm R,\theta}(x)F(x)$. A symmetric positive-definite matrix $H$ is called a \emph{common radial metric} if
+\begin{equation}\label{eq:common}
+ \begin{gathered}
+ \text{for every }0\leq\Theta<\infty\text{ there is }c_\Theta>0\text{ such that}\\
+ x^THG_\theta(x)\geq c_\Theta\norm x^2
+ \quad(x\in\R^{p+1},\ 0\leq\theta\leq\Theta).
+ \end{gathered}
+\end{equation}
+The matrix is independent of both state and strength. The constant may depend on the upper strength bound. This definition concerns radial decrease of one quadratic function, not pairwise monotonicity or contraction between arbitrary trajectories.
+
+\input{weighted}
+
+\subsection{Nonlinear dynamics with a time-varying gain}\label{sec:dynamics}
+The weighted certificate has a direct interpretation for the nonlinear system
+\begin{equation}\label{eq:scheduledode}
+ \dot x(t)=-B_{\mathrm R,\theta(t)}(x(t))F(x(t)),
+ \qquad 0\leq\theta(t)\leq\Theta<\infty.
+\end{equation}
+Assume the aggregate hypotheses and $S<2b$. Let $\theta$ be any measurable time schedule. For $W=\operatorname{diag}(aI_p,b)$, write $w_{\min}=\min(a,b)$, $w_{\max}=\max(a,b)$ and $c_\Theta=\beta_0/[1+(\Theta S/2)^2]$. The regularity of $u$ and $h$ makes the right-hand side locally Lipschitz in $x$, uniformly on compact state sets and the bounded strength interval. The linear-growth estimate \eqref{eq:growth} therefore gives a unique global Carath\'eodory solution from every initial state. Along that solution, $V(x)=x^TWx$ satisfies, for almost every $t$,
+\begin{equation}\label{eq:odedecay}
+ \frac{d}{dt}V(x(t))
+ =-2x(t)^TWB_{\mathrm R,\theta(t)}(x(t))F(x(t))
+ \leq-\frac{2c_\Theta}{w_{\max}}V(x(t)).
+\end{equation}
+Integration and norm equivalence yield
+\begin{equation}\label{eq:odebound}
+ \norm{x(t)}\leq
+ \sqrt{\frac{w_{\max}}{w_{\min}}}
+ \exp\!\left(-\frac{c_\Theta}{w_{\max}}t\right)\norm{x(0)}.
+\end{equation}
+Thus the origin is globally exponentially stable uniformly over all measurable schedules in a fixed bounded interval. The schedule may switch and need not converge. This is an immediate consequence of Theorem~\ref{thm:weighted}, not an additional metric-necessity result. It requires neither periodicity nor spanning of the gradient range. The displayed rate depends on the chosen strength bound and is not uniform as $\Theta\to\infty$. It certifies decay to the equilibrium, not contraction between arbitrary trajectories or stability of an Euler discretization with an arbitrary fixed step.
+
+
+\subsection{Periodicity and the unrestricted metric problem}
+We impose the following additional conditions for necessity:
+\begin{equation}\label{eq:periodic}
+ \begin{gathered}
+ p\geq2,\qquad q(y)>0\quad(y\in\R),\qquad v(z)\ne0\quad(z\in\R^p),\\
+ v(z+\Lambda k)=v(z)\quad(k\in\mathbb Z^p),\qquad
+ \det\Lambda\ne0,\qquad
+ \operatorname{span}\{v(z):z\in\R^p\}=\R^p.
+ \end{gathered}
+\end{equation}
+Only the gradient $v=\nabla h$ is periodic; the potential $h$ need not be periodic. For example,
+\begin{equation}\label{eq:periodicexample}
+ h(z)=z_1+\sum_{j=2}^p\varepsilon_j\sin z_j,\qquad
+ v(z)=(1,\varepsilon_2\cos z_2,\ldots,\varepsilon_p\cos z_p)^T,
+ \quad\varepsilon_j>0,
+\end{equation}
+satisfies \eqref{eq:periodic} with $\Lambda=2\pi I_p$. Its maximum gradient norm is attained at zero. The gate $u(y)=U\tanh(sy/U)$ has $q(y)>0$ at every finite $y$ and satisfies \eqref{eq:sector}.
+
+The next elementary projection fact isolates a standard matrix argument used in the proof. The contribution is its application through the strength limit and periodic state translations, rather than a new positive-definiteness test.
+
+\begin{lemma}[Projection compatibility]\label{lem:projector}
+Let $M$ be symmetric positive definite and $P$ an orthogonal projection. Then $\sym(MP)$ is positive semidefinite if and only if $MP=PM$.
+\end{lemma}
+\begin{proof}
+Suppose $A=\sym(MP)\succeq0$ and $w\in\ker P$. Since $w^TAw=0$, positive semidefiniteness gives $Aw=0$. Thus $PMw=0$, and $M$ leaves $\ker P$ invariant. Symmetry then makes its orthogonal complement invariant, so $MP=PM$. Conversely, commutation makes $MP$ symmetric, zero on $\ker P$, and positive definite on $\operatorname{range}P$.
+\end{proof}
+
+\begin{lemma}[Metrics forced by the inactive projection]\label{lem:rigidity}
+Under \eqref{eq:periodic}, suppose a symmetric positive-definite matrix
+\[
+ H=\begin{pmatrix}M&\ell\\\ell^T&\kappa\end{pmatrix}
+\]
+satisfies $x^THG_\theta(x)\geq0$ for every state and every nonnegative strength. Then $\ell=0$ and $M=\rho I_p$ for some $\rho>0$.
+\end{lemma}
+\begin{proof}
+Let
+\[
+ N(z)=I_p-\frac{v(z)v(z)^T}{\norm{v(z)}^2}.
+\]
+At any fixed state, $q(y)>0$ and $v(z)\ne0$, so the active resolvent block tends to zero as $\theta\to\infty$, while the inactive block remains the identity. Hence
+\begin{equation}\label{eq:projectionlimit}
+ \lim_{\theta\to\infty}G_\theta(z,y)=(aN(z)z,0).
+\end{equation}
+Nonnegativity therefore implies
+\begin{equation}\label{eq:limitineq}
+ z^TMN(z)z+y\ell^TN(z)z\geq0\qquad(z\in\R^p,\ y\in\R).
+\end{equation}
+For fixed $z$, both signs and arbitrarily large finite values of $y$ are allowed. Thus $\ell^TN(z)z=0$ and $z^TMN(z)z\geq0$ for every $z$. The strength limit has been taken with the state fixed; no uniform interchange of the limits in $y$ and $\theta$ is used.
+
+Fix a phase $z_0$. Periodicity gives $N(z_0+\Lambda k)=N(z_0)$. Subtracting the equalities for $k=0$ and arbitrary $k\in\mathbb Z^p$ yields $\ell^TN(z_0)\Lambda k=0$. Invertibility of $\Lambda$ gives $N(z_0)\ell=0$. Consequently $\ell$ belongs to every line $\operatorname{span}v(z_0)$. The spanning condition and $p\geq2$ provide two nonparallel such lines, so $\ell=0$.
+
+For the same fixed phase, set $A_0=\sym(MN(z_0))$. We have
+\[
+ (z_0+\Lambda k)^TA_0(z_0+\Lambda k)\geq0\qquad(k\in\mathbb Z^p).
+\]
+Given $w\in\R^p$, choose integer vectors $k_n$ such that $(z_0+\Lambda k_n)/n\to w$, by rounding $\Lambda^{-1}(nw-z_0)$ componentwise. Division by $n^2$ and passage to the limit give $w^TA_0w\geq0$. Therefore $A_0\succeq0$. Lemma~\ref{lem:projector} implies that $M$ leaves $\ker N(z_0)=\operatorname{span}v(z_0)$ invariant. Thus each $v(z)$ is an eigenvector of $M$.
+
+The function $\lambda(z)=v(z)^TMv(z)/\norm{v(z)}^2$ is continuous on the connected set $\R^p$ and takes values in the finite spectrum of $M$. It is constant, say $\rho$. Since the values of $v$ span $\R^p$, $M=\rho I_p$; positive definiteness gives $\rho>0$.
+\end{proof}
+
+\begin{theorem}[Complete constant-metric characterization]\label{thm:allmetrics}
+Assume the aggregate hypotheses of Section~\ref{sec:model}, including $\norm{v(0)}=V$, and \eqref{eq:periodic}. A common radial metric exists if and only if $S<2b$. In that case the complete set of such metrics is
+\begin{equation}\label{eq:metriccone}
+ \{\lambda\operatorname{diag}(aI_p,b):\lambda>0\}.
+\end{equation}
+This characterization ranges over all constant symmetric positive-definite matrices, with no prescribed block structure.
+\end{theorem}
+\begin{proof}
+Any common radial metric satisfies the weaker nonnegativity hypothesis of Lemma~\ref{lem:rigidity}, so it has the form $\operatorname{diag}(\rho I_p,\kappa)$. At the root, the active linearization has coupling $S=sV$. Put $t=\theta S/2$. Four times the symmetric determinant of its weighted resolvent numerator is
+\begin{equation}\label{eq:metricpoly}
+ 4\rho\kappa a(b+tS)-\{\rho S+t(\kappa a-\rho b)\}^2.
+\end{equation}
+The strict radial bound implies that this determinant is positive at every finite $t\geq0$: apply \eqref{eq:common} to $x=\eta e$, divide by $\eta^2$, and let $\eta\to0$. If $\kappa a\ne\rho b$, the coefficient of $t^2$ in \eqref{eq:metricpoly} is negative, contradicting positivity at all sufficiently large finite $t$. Hence $\kappa=\rho b/a$. At $t=0$, \eqref{eq:metricpoly} becomes $\rho^2(4b^2-S^2)$, so $S<2b$. The metric is then a positive multiple of $W$. Conversely, Theorem~\ref{thm:weighted} proves \eqref{eq:common} for every such multiple.
+\end{proof}
+
+\begin{remark}[Perturbations on one finite strength window]\label{rem:finitewindow}
+Assume $S<2b$ and fix $0\leq\Theta<\infty$. Put $c_\Theta=\beta_0/[1+(\Theta S/2)^2]$ and let $L_0$ be as in \eqref{eq:growth}. If $E=E^T$, $W+E\succ0$ and $L_0\norm E<c_\Theta$, then
+\begin{equation}\label{eq:perturbedmetric}
+ x^T(W+E)G_\theta(x)\geq
+ (c_\Theta-L_0\norm E)\norm x^2>0
+ \quad(x\ne0,\ 0\leq\theta\leq\Theta).
+\end{equation}
+Indeed, Theorem~\ref{thm:weighted} and \eqref{eq:growth} give
+\[
+ |x^TEG_\theta(x)|\leq\norm E\norm x\norm{G_\theta(x)}\leq L_0\norm E\norm x^2.
+\]
+In particular,
+\[
+ \norm E<\min\{\lambda_{\min}(W),c_\Theta/L_0\}
+\]
+ensures both positive definiteness and the drift bound. Thus the admissible metrics for each fixed window contain an open neighbourhood of $W$, including metrics not proportional to $W$. Theorem~\ref{thm:allmetrics} characterizes the intersection over all finite windows. The sufficient neighbourhood radius above tends to zero as $\Theta\to\infty$.
+\end{remark}
+
+\begin{remark}[Scope of the characterization]\label{rem:scope}
+Theorem~\ref{thm:allmetrics} does not characterize all metrics for one prescribed window, strength-dependent or state-dependent metrics, or nonquadratic Lyapunov functions. Nonexistence of its common certificate is not a proof that the dynamics fail to converge. If $S=2b$, the strict bound fails already in a root direction at zero strength; strict failure need not mean a negative radial value at a nonzero state. If $S>2b$, the unique candidate has a negative root direction at zero strength. For the general family without \eqref{eq:periodic}, the same existence condition remains necessary and sufficient only within the class $\operatorname{diag}(\rho I_p,\kappa)$, by \eqref{eq:metricpoly} and Theorem~\ref{thm:weighted}.
+\end{remark}
+
+\begin{remark}[A genuine role for the spanning assumption]
+If $p=2$ and $h(z)=z_1$, the skew plane is fixed. When $s<2b$, every metric $\operatorname{diag}(a,c,b)$, $c>0$, satisfies \eqref{eq:common}; the inactive coordinate contributes $ac z_2^2$. These metrics need not be proportional to $W$. Thus the unrestricted uniqueness statement cannot be extended to arbitrary nonspanning gradient families without modification.
+\end{remark}
+
+The matrix geometry used after the projection constraints is established; compare the scalar-metric uniqueness example in \cite[Lemma~2.6(2)]{gurvits}. Here the global nonlinear radial inequality forces those constraints through the strength limit and periodic state translations.

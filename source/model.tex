@@ -1,0 +1,63 @@
+\section{Aggregate structure and radial coercivity}\label{sec:model}
+
+All norms are Euclidean vector norms or their induced operator norms unless indicated otherwise, and $\sym A=(A+A^T)/2$. Let $x=(z,y)\in\R^p\times\R$, $p\geq1$, and $a,b,s,U,V>0$. Let $u\in C^2(\R)$ be bounded with $|u(y)|<U$, $u(0)=0$, $u'(0)=s$, and
+\begin{equation}\label{eq:sector}
+ 0\leq q(y):=u'(y)\leq r(y):=\frac{u(y)}{y}\leq s\qquad(y\ne0).
+\end{equation}
+Set $r(0)=s$. Let $h\in C^2(\R^p)$, $v(z)=\nabla h(z)$, with $\norm{v(z)}\leq V$ and $\norm{v(0)}=V$. A bounded Hessian may be imposed for global Lipschitzness of $F$, although the stochastic proof below uses only linear growth. Define
+\begin{equation}\label{eq:F}
+ F(z,y)=\begin{pmatrix}az+u(y)v(z)\\by\end{pmatrix},
+ \qquad S=sV.
+\end{equation}
+This is an aggregate of conservative fields with strictly positive normalized weights:
+\begin{align}
+ \psi(z,y)&=\frac a2\norm z^2+\frac b2y^2,&
+ f_\pm(z,y)&=\psi(z,y)\pm U h(z),\\
+ w_\pm(y)&=\frac12\left(1\pm\frac{u(y)}U\right),&
+ F&=w_+\nabla f_+ +w_-\nabla f_- .\label{eq:aggregate}
+\end{align}
+The component potentials need not be convex. We aggregate their gradients; we do not differentiate the weights as if $F$ were the gradient of $w_+f_++w_-f_-$.
+
+The last coordinate in \eqref{eq:F} forces $y=0$ at any zero, and then $z=0$. Thus the unique root is known and is the origin. Root translation is possible, but the structural constants in this family are assumed available. Differentiation gives
+\begin{equation}\label{eq:K}
+ DF=\begin{pmatrix}aI_p+u\nabla^2h&qv\\0&b\end{pmatrix},\qquad
+ K:=\skw DF=\frac q2\begin{pmatrix}0&v\\-v^T&0\end{pmatrix}.
+\end{equation}
+Consequently $\operatorname{rank}K\leq2$. No fixed active plane is assumed.
+
+For $\theta\geq0$ consider
+\begin{equation}\label{eq:gains}
+ B_{\mathrm R,\theta}=(I+\theta K)^{-1},\qquad
+ B_{\mathrm C,\theta}=(I+\theta K/2)^{-1}(I-\theta K/2).
+\end{equation}
+Both are invertible at every finite strength; the first is nonexpansive in Euclidean norm and the second is orthogonal. Their transformed mean fields preserve the zero. We study nonnegative strengths.
+
+The sector bound and resolvent nonexpansiveness give the uniform linear-growth estimate
+\begin{equation}\label{eq:growth}
+ \norm{B_{\mathrm R,\theta}(x)F(x)}\leq\norm{F(x)}\leq L_0\norm x,
+ \qquad L_0=\norm{\begin{pmatrix}a&S\\0&b\end{pmatrix}}_2
+ \quad(\theta\geq0).
+\end{equation}
+Indeed, $\norm{az+u(y)v(z)}\leq a\norm z+S|y|$ and the last coordinate is $by$.
+
+\begin{lemma}[Active reduction]\label{lem:active}
+At a state with $\nu=\norm v>0$, put $Z=v^Tz/\nu$, $z_\perp=z-Zv/\nu$, $R=r\nu$ and $Q=q\nu$. Then $0\leq Q\leq R\leq S$. The active coordinates $(Z,y)$ have field and skew matrices
+\[
+ J_R=\begin{pmatrix}a&R\\0&b\end{pmatrix},\qquad
+ K_Q=\frac Q2\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+\]
+while $F_\perp=az_\perp$. For the resolvent, $t=\theta Q/2$ gives
+\begin{equation}\label{eq:radial}
+ x^TB_{\mathrm R,\theta}F
+ =a\norm{z_\perp}^2+
+ \frac{aZ^2+\{R+t(a-b)\}Zy+(b+tR)y^2}{1+t^2}.
+\end{equation}
+The determinant of the symmetric active numerator is $D(R,t)/4$, where
+\begin{equation}\label{eq:det}
+ D(R,t)=4ab-R^2+2tR(a+b)-t^2(a-b)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The skew matrix maps the span of $(v,0)$ and $(0,1)$ to itself and is zero on its orthogonal complement. Direct inversion yields $(I+\theta K_Q)^{-1}=(1+t^2)^{-1}\left(\begin{smallmatrix}1&-t\\t&1\end{smallmatrix}\right)$. Multiplication gives \eqref{eq:radial}; expanding its symmetric determinant gives \eqref{eq:det}. This is a pointwise orthogonal decomposition, not a change of coordinates differentiated along trajectories. Therefore no derivative of the rotating basis is missing. If $\nu=0$, $K=0$ and the field is $(az,by)$.
+\end{proof}
+

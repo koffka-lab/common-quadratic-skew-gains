@@ -1,0 +1,91 @@
+{
+  "symbolic": {
+    "identities_passed": 7,
+    "rational_witness": {
+      "a": 4,
+      "b": 1,
+      "S": 1,
+      "theta": 5,
+      "direction": [
+        -1,
+        1
+      ],
+      "euclidean_directional_limit": "-4/29",
+      "weighted_directional_limit": "62/29"
+    }
+  },
+  "sector": {
+    "sector_points_checked": 27200,
+    "counterexamples_below_boundary": 0,
+    "smallest_sampled_eigenvalue_unequal_branch": 1.0655357189219987e-14,
+    "negative_root_eigenvalues_above_boundary": 500
+  },
+  "nonlinear": {
+    "states_checked": 5000,
+    "max_dense_vs_rank_two_relative_error": 2.4769340298686435e-15,
+    "min_weighted_bound_slack": 0.015302991741907478,
+    "min_sga_weighted_bound_slack": 0.029618141878410054,
+    "nonmonotone_derivative_at_z2_pi_over_2_y100": -0.9995460213129759,
+    "witnesses": [
+      {
+        "gain": "resolvent",
+        "theta": 4.038936612288575,
+        "direction": [
+          0.644754360484118,
+          0.1611885901210295,
+          -0.7472014808948859
+        ],
+        "radius": 1e-05,
+        "radial_ratio": -0.016869776994830617,
+        "linearized_eigenvalue": -0.01686977699488612
+      },
+      {
+        "gain": "cayley",
+        "theta": 2.5083249923709823,
+        "direction": [
+          0.6536565953352879,
+          0.16341414883382196,
+          -0.7389376640391241
+        ],
+        "radius": 1e-05,
+        "radial_ratio": -0.08956876211101912,
+        "linearized_eigenvalue": -0.08956876211138731
+      }
+    ],
+    "parameters": {
+      "a": 4.0,
+      "b": 1.0,
+      "s": 1.0,
+      "epsilon": 0.25,
+      "U": 20.0,
+      "S": 1.0307764064044151
+    },
+    "thresholds": {
+      "resolvent_euclidean": 3.84660629741769,
+      "cayley_euclidean": 2.388880945115221,
+      "cayley_local_stability": 4.762174091254922
+    }
+  },
+  "simulation": {
+    "trajectories_per_policy": 512,
+    "steps": 10000,
+    "noise_sd": 0.2,
+    "stepsize": "0.15/(1+n/200)^0.7",
+    "final_mse": {
+      "theta_0": 0.00028093264057428585,
+      "theta_2": 0.00023612360021484135,
+      "theta_8": 0.00017245674665599937,
+      "switch_0_8": 0.0002765033588836848
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0",
+    "matplotlib": "3.10.8",
+    "seed": 20261102,
+    "device": "CPU",
+    "elapsed_seconds": 6.743207737001285
+  }
+}

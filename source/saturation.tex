@@ -1,0 +1,40 @@
+\section{Why root saturation is needed for a necessary boundary}\label{sec:saturation}
+The equality $\norm{v(0)}=V$ in the exact interval theorems is a structural hypothesis, not a normalization that can always be imposed by translating coordinates. A translation must also preserve the designated root. For periodic examples such as \eqref{eq:periodicexample}, choosing a phase with all cosines equal to one makes the equality natural. The following construction shows what can happen without it.
+
+\begin{proposition}[Translated interaction with arbitrarily large certified windows]\label{prop:translated}
+Fix $a,b,s,U,V>0$ and any finite $\Theta\geq0$. Let $p=1$ and $u(y)=U\tanh(sy/U)$. There is an $h\in C^2(\R)$ with $\sup_z|h'(z)|=V$ and $h'(0)=0$ for which
+\begin{equation}\label{eq:translatedbound}
+ x^TB_{\mathrm R,\theta}(x)F(x)\geq
+ \frac{\min(a/2,b)}{1+(\Theta sV/2)^2}\norm x^2
+ \qquad(x\in\R^2,\ 0\leq\theta\leq\Theta).
+\end{equation}
+Consequently no finite necessary upper strength bound depending only on $a,b,s,U,V$ can hold across this nonsaturated class.
+\end{proposition}
+\begin{proof}
+Choose
+\[
+ L>0,\qquad L\geq\frac{2UV}{a}\left(1+\frac{\Theta|a-b|}{2}\right),
+\]
+and define the $C^1$ bump
+\[
+ v_L(z)=\begin{cases}
+ V\sin^2\!\bigl(\pi(z-L)/2\bigr),&L<z<L+2,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+ \qquad h(z)=\int_0^z v_L(r)\,dr.
+\]
+Then $h\in C^2$, $v_L(0)=0$ and $\sup v_L=V$. At an active state, put $t=\theta qv_L/2$. Direct multiplication gives
+\[
+ (1+t^2)x^TB_{\mathrm R,\theta}F
+ =az^2+by^2+uv_Lz+
+ \frac{\theta qv_L}{2}(a-b)zy+
+ \frac{\theta q u v_L^2}{2}y.
+\]
+The last term is nonnegative. Also $q|y|\leq|u(y)|\leq U$ by \eqref{eq:sector}. Hence the right side is at least
+\[
+ az^2+by^2-UV\left(1+\frac{\Theta|a-b|}{2}\right)|z|.
+\]
+On the support of $v_L$, $|z|\geq L$, and the chosen value of $L$ makes this at least $(a/2)z^2+by^2$. Finally $1+t^2\leq1+(\Theta sV/2)^2$. Outside the support, $K=0$ and $F=(az,by)$, so the same lower bound holds. The constants $a,b,s,U,V$ were fixed while $\Theta$ was arbitrary; only the position of the interaction changes.
+\end{proof}
+
+For a concrete comparison, let $a=4$, $b=s=U=V=1$ and $L=10$. The bound applies throughout $0\leq\theta\leq12$, with uniform constant $1/37$, and at $\theta=5$ it gives $4/29$. The root-saturated resolvent threshold for the same $a,b,S$ is $2(5+4\sqrt{10})/9\approx3.922024$. Thus that value is not a necessary threshold after root saturation is dropped. This example does not claim that one fixed translated field is admissible for every strength: the arbitrary-window construction allows $L$ to depend on $\Theta$.

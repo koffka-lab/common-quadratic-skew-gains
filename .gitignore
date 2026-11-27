@@ -1,0 +1,6 @@
+__pycache__/
+*.aux
+*.blg
+*.log
+*.out
+source/manuscript.pdf

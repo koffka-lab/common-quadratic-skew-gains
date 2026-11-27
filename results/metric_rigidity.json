@@ -1,0 +1,192 @@
+{
+  "symbolic": {
+    "exact_identities": 5
+  },
+  "noncanonical_metric_witnesses": [
+    {
+      "name": "mixed_z_y",
+      "H": [
+        [
+          4.0,
+          0.0,
+          0.2
+        ],
+        [
+          0.0,
+          4.0,
+          0.1
+        ],
+        [
+          0.2,
+          0.1,
+          1.0
+        ]
+      ],
+      "x": [
+        0.0,
+        1.5707963267948966,
+        -100.0
+      ],
+      "theta": 100000000.0,
+      "radial_value": -23.3536754843976,
+      "radial_ratio": -0.0023347914617376,
+      "projection_limit": -23.35343546743843,
+      "canonical_metric_radial_value": 39.69880357250468
+    },
+    {
+      "name": "unequal_transverse",
+      "H": [
+        [
+          4.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          6.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "x": [
+        -15.707963267948966,
+        3.141592653589793,
+        0.0
+      ],
+      "theta": 10000.0,
+      "radial_value": -9.28888154451143,
+      "radial_ratio": -0.03619847972320634,
+      "projection_limit": -9.289039436319335,
+      "canonical_metric_radial_value": 9.289193656224851
+    },
+    {
+      "name": "transverse_offdiagonal",
+      "H": [
+        [
+          4.0,
+          0.4,
+          0.0
+        ],
+        [
+          0.4,
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "x": [
+        -20.0,
+        1.5707963267948966,
+        0.0
+      ],
+      "theta": 10000.0,
+      "radial_value": -10.786810863709125,
+      "radial_ratio": -0.02680170079420086,
+      "projection_limit": -10.787064853079253,
+      "canonical_metric_radial_value": 39.47867360434679
+    },
+    {
+      "name": "wrong_block_ratio",
+      "H": [
+        [
+          4.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "x": [
+        8.121849030405374e-06,
+        2.030462257601345e-06,
+        -5.469258756701838e-06
+      ],
+      "theta": 100.0,
+      "radial_value": -1.9827592652298195e-12,
+      "radial_ratio": -0.019827592652298196,
+      "projection_limit": 1.3166309575107588e-25,
+      "canonical_metric_radial_value": 9.602551776950789e-13
+    },
+    {
+      "name": "coupling_above_2b",
+      "H": [
+        [
+          4.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "x": [
+        3.2790475675256705e-06,
+        8.197618918814188e-07,
+        -9.411473715126818e-06
+      ],
+      "theta": 0.0,
+      "s": 3.0,
+      "S": 3.092329219213245,
+      "radial_value": -1.2211110476090985e-10,
+      "radial_ratio": -1.2211110476090985
+    }
+  ],
+  "dimension_screen": [
+    {
+      "transverse_dimension": 2,
+      "states": 1000,
+      "min_weighted_slack": 0.011396590541384867,
+      "max_dense_error": 1.2294751390990139e-15
+    },
+    {
+      "transverse_dimension": 3,
+      "states": 1000,
+      "min_weighted_slack": 0.014859031225404273,
+      "max_dense_error": 8.656325963719173e-16
+    },
+    {
+      "transverse_dimension": 5,
+      "states": 1000,
+      "min_weighted_slack": 0.9038478844796337,
+      "max_dense_error": 3.3122178934863485e-16
+    }
+  ],
+  "root_saturation": {
+    "grid_points": 2464461,
+    "theta_max": 12.0,
+    "translated_support": [
+      10.0,
+      12.0
+    ],
+    "nominal_root_saturated_threshold": 3.9220245868163377,
+    "proved_uniform_margin": "1/37",
+    "proved_margin_at_theta_5": "4/29",
+    "minimum_sampled_ratio": 0.10552109753635736
+  },
+  "device": "CPU",
+  "seed": 20261103,
+  "elapsed_seconds": 0.8705135210002481
+}

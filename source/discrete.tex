@@ -1,0 +1,54 @@
+\section{A strength-independent Euler step and growing schedules}\label{sec:discrete}
+The generic growth estimate and~\eqref{eq:Wdrift} give an Euler step restriction that shrinks with $\Theta$. The active resolvent geometry gives a stronger result: the squared update and the drift contain the same factor $(1+t^2)^{-1}$. This cancellation yields a step bound independent of strength.
+
+\begin{theorem}[Radial update bound and Euler stability]\label{thm:euler}
+Assume the aggregate hypotheses and $S<2b$. Define
+\[
+ C_* =\frac{w_{\max}L_0^2}{\beta_0},\qquad
+ c(\theta)=\frac{\beta_0}{1+(\theta S/2)^2}.
+\]
+For every finite $\theta\geq0$ and every $x$,
+\begin{equation}\label{eq:radialcoco}
+ G_\theta(x)^TWG_\theta(x)\leq C_* x^TWG_\theta(x).
+\end{equation}
+Consequently, for any sequence of finite strengths and the iteration
+$x_{n+1}=x_n-\gamma_nG_{\theta_n}(x_n)$ with $0<\gamma_n<2/C_*$,
+\begin{equation}\label{eq:discretebound}
+ V(x_{n+1})\leq V(x_n)-\gamma_n(2-\gamma_nC_*)c(\theta_n)\norm{x_n}^2.
+\end{equation}
+In particular, a fixed $0<\gamma<2/C_*$ gives global exponential convergence uniformly over $\theta_n\in[0,\Theta]$. Unbounded strengths also give convergence if
+\begin{equation}\label{eq:clock}
+ \sum_{n=0}^\infty \gamma_n(2-\gamma_nC_*)c(\theta_n)=\infty.
+\end{equation}
+Strengths may be selected from the current state. The constant is sufficient, not asserted optimal.
+\end{theorem}
+\begin{proof}
+On the active plane, $B_{\mathrm R,\theta}^TB_{\mathrm R,\theta}=I/(1+t^2)$. Hence, by the norm bound for $J_R$,
+\[
+ G_\theta^TWG_\theta
+ \leq w_{\max}\left[a^2\norm{z_\perp}^2+
+       \frac{L_0^2(Z^2+y^2)}{1+t^2}\right].
+\]
+Equation~\eqref{eq:cancel} bounds the radial drift below by
+$a^2\norm{z_\perp}^2+\beta_0(Z^2+y^2)/(1+t^2)$.
+Since $L_0^2\geq a^2\geq\beta_0$, their comparison proves~\eqref{eq:radialcoco}. If $v=0$, the same estimate follows directly from the diagonal field. Expanding the quadratic $V(x-\gamma G)$ proves~\eqref{eq:discretebound}.
+
+For bounded strengths and a fixed step, $V(x_{n+1})\leq(1-d)V(x_n)$, where
+$d=\gamma(2-\gamma C_*)c(\Theta)/w_{\max}>0$. The preceding nonnegative quadratic expansion ensures $d\leq1$. This gives the exponential bound, with immediate convergence if $d=1$. In general $V(x_n)$ is nonincreasing. If its limit were positive, norm equivalence and~\eqref{eq:discretebound} would contradict~\eqref{eq:clock}. Thus its limit is zero.
+\end{proof}
+
+The inequality~\eqref{eq:radialcoco} compares the field with its root. It is not pairwise cocoercivity of $G_\theta$, and no Jacobian bound on the rotating direction is used. It also does not compare iteration counts with the untransformed field or with symplectic gradient adjustment. Large strengths can make the guaranteed decrease very small, despite the common step restriction.
+
+\begin{corollary}[Locally bounded continuous-time schedules]\label{cor:odegrowing}
+Under the same assumptions, let $\theta:[0,\infty)\to[0,\infty)$ be measurable and bounded on every compact time interval. Equation~\eqref{eq:scheduledode} has a unique global solution and
+\[
+ V(x(t))\leq V(x(0))\exp\left(-\frac2{w_{\max}}
+                 \int_0^t c(\theta(r))\,dr\right).
+\]
+Thus divergence of this integral guarantees convergence to the root, even without a uniform bound on strength.
+\end{corollary}
+\begin{proof}
+Local existence and uniqueness follow on each bounded time interval as in Section~\ref{sec:dynamics}. The strength-independent linear growth excludes finite-time escape. Integrate the pointwise Lyapunov inequality with the time-dependent coefficient $c(\theta(t))$.
+\end{proof}
+
+For example, a fixed Euler step in the stated range and $\theta_n=D(n+1)^r$, $D>0$, satisfy~\eqref{eq:clock} for $0\leq r\leq1/2$. The analogous continuous-time choice $\theta(t)=D(1+t)^r$ satisfies Corollary~\ref{cor:odegrowing} in the same range. These are sufficient schedule conditions; the exponents are not claimed necessary for convergence of a particular field.

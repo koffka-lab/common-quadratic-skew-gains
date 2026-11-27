@@ -1,0 +1,25 @@
+
+Assume $S<2b$. This condition need not coincide with $S<2\sqrt{ab}$; their relative strength depends on $a/b$. Set
+\begin{equation}\label{eq:W}
+ W=\operatorname{diag}(aI_p,b),\qquad
+ \beta_0=\frac{a^2+b^2-\sqrt{(a^2-b^2)^2+a^2S^2}}2>0.
+\end{equation}
+
+\begin{theorem}[Every finite nonnegative resolvent strength]\label{thm:weighted}
+If $S<2b$, then for every $0\leq\Theta<\infty$, every $\theta\in[0,\Theta]$ and every state,
+\begin{equation}\label{eq:Wdrift}
+ x^TWB_{\mathrm R,\theta}(x)F(x)
+ \geq \frac{\beta_0}{1+(\Theta S/2)^2}\norm x^2.
+\end{equation}
+The same matrix $W$ works for all $\Theta$. The positive constant is allowed to decrease as $\Theta$ increases. Root saturation is not needed for this sufficient estimate. For the SGA gain $I-\theta K$, the same metric gives the lower bound $\beta_0\norm x^2$ for every $\theta\geq0$.
+\end{theorem}
+\begin{proof}
+The scalar transverse block $aI_p$ is invariant under every rotation of $v$. Multiplying the active formula by $\operatorname{diag}(a,b)$ gives the cancellation
+\begin{equation}\label{eq:cancel}
+ x^TWB_{\mathrm R,\theta}F
+ =a^2\norm{z_\perp}^2+
+ \frac{a^2Z^2+aRZy+(b^2+btR)y^2}{1+t^2}.
+\end{equation}
+Since $tR\geq0$, the numerator is bounded below by the smallest eigenvalue of $\left(\begin{smallmatrix}a^2&aR/2\\aR/2&b^2\end{smallmatrix}\right)$ times $Z^2+y^2$. This eigenvalue is at least $\beta_0$, whose positivity is equivalent to $S<2b$. Finally $t\leq\Theta S/2$ and $\beta_0\leq a^2$. For SGA the active numerator is identical and the divisor $1+t^2$ is absent, proving its bound. No derivative bound on the rotating direction, pairwise monotonicity or closeness of $B$ to $I$ was used.
+\end{proof}
+
