@@ -13,7 +13,7 @@ A separate radial update inequality yields a sufficient explicit-Euler step boun
 
 The contribution is a theoretical nonlinear-stability analysis, with symbolic and numerical checks supplied for reproducibility. It does not claim an acceleration or covariance advantage over existing skew adjustments. The paper fits the journal's scope in differential equations and dynamical systems theory.
 
-The manuscript and editable sources accompany this submission package. Code, synthetic input settings and generated results are in the private repository https://github.com/koffka-lab/common-quadratic-skew-gains, version v5.0.0-deds. Access is available on request from me; supporting materials will be made public upon publication. Funding, competing-interest and AI-assistance statements are included in the manuscript.
+The manuscript and editable sources accompany this submission package. Code, synthetic input settings and generated results are in the private repository https://github.com/koffka-lab/common-quadratic-skew-gains, version v5.0.1-deds. Access is available on request from me; supporting materials will be made public upon publication. Funding, competing-interest and AI-assistance statements are included in the manuscript.
 
 Thank you for considering the manuscript.
 

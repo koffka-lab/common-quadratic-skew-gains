@@ -1,4 +1,4 @@
-# v5.0.0-deds
+# v5.0.1-deds
 
 Prepared 27 November 2026 from NARWA_Skew_Gains_Submission_Package_v4 (latest available source package, modified 9 November 2026). The user reports rejection by Journal of Mathematical Analysis and Applications. This is a new-journal revision, not a response to an authenticated external referee report or a claim of editorial acceptance.
 
@@ -28,3 +28,7 @@ All three verification scripts completed successfully. The base suite retains 27
 The sufficient Euler bound is not optimal. Numerical margins are not global infima. No acceleration, covariance improvement, pairwise contraction, or nonlinear instability at a certificate boundary is inferred. The original complete-metric characterization retains its periodicity, nowhere-zero, positivity, spanning, dimensional and root-saturation hypotheses.
 
 The manuscript links only to the repository for reproducibility. No numbered external supplement is required to follow the proofs. The journal upload package excludes the code/results archive. AI assistance is disclosed accurately for this substantive revision.
+
+## Packaging correction
+
+The v5.0.1-deds release preserves the exact generated CSV bytes so the repository and downloadable reproducibility archive match SHA256SUMS.json. The earlier v5.0.0-deds upload normalized CSV line endings; numerical values were unchanged. Use v5.0.1-deds for this final revision.

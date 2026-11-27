@@ -1,7 +1,7 @@
 # Common quadratic metrics and sharp strength bounds for state-dependent skew gains
 
 Koffka Khan, The University of the West Indies, St. Augustine.
-Revision v5.0.0-deds, 27 November 2026.
+Revision v5.0.1-deds, 27 November 2026.
 Target: Differential Equations and Dynamical Systems (Springer), Original Research, subscription route.
 
 The manuscript characterizes all constant common metrics under the stated periodic spanning hypotheses, exact finite-window block metrics, Euclidean strength boundaries, and deterministic/stochastic schedule conditions.
