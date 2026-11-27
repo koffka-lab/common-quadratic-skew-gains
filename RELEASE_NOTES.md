@@ -1,3 +1,7 @@
+# v5.0.3-deds — journal preparation, 27 November 2026
+
+Checked the current target-journal scope and author instructions. Retained the theorem-led nonlinear-stability framing and all mathematical qualifications. Converted DOI entries to full hyperlinks; set figure labels and captions to the journal style; prepared Fig1–Fig4 as vector PDF/EPS artwork with embedded fonts, readable lettering, panel labels and distinct line patterns. The plotting script uses the recorded CSV data without changing numerical results. Confirmed abstract length, keyword count, author information, declarations and complete editable sources. Recompiled and inspected the final PDF; the computational validation from v5.0.2 remains applicable.
+
 # v5.0.2-deds — minor revision, 27 November 2026
 
 Implemented the three requested review corrections:

@@ -5,7 +5,7 @@ Author and corresponding author: Koffka Khan
 Affiliation: Department of Computing and Information Technology, Faculty of Science and Technology, The University of the West Indies, St. Augustine Campus, Trinidad and Tobago
 Email: koffka.khan@sta.uwi.edu
 Publishing route: Subscription (no APC)
-Version: v5.0.2-deds
+Version: v5.0.3-deds
 
 Abstract
 We study constant quadratic stability certificates for state-dependent resolvent and Cayley gains acting on triangular nonlinear aggregates with a rotating rank-two skew Jacobian. For at least two transverse dimensions, under a positive gate derivative, a nowhere-zero periodic gradient spanning the transverse space, and maximal coupling at the root, the complete metric cone common to every finite nonnegative resolvent-strength window is a single ray. It exists exactly when the coupling bound is less than twice the scalar longitudinal drift. For a prescribed finite window, we characterize the admissible rotation-invariant block metrics by two strict scalar inequalities and prove that their normalized ratio interval contracts at inverse-square-root order as the window grows. A radial update inequality then supplies a global explicit-Euler step bound independent of gain strength. Convergence follows for bounded schedules and for unbounded schedules with sufficient accumulated drift; a corresponding envelope condition gives almost-sure and mean-square stochastic convergence. Exact Euclidean strength boundaries for resolvent and Cayley gains require root saturation, as shown by translated-interaction counterexamples. A globally nonmonotone example distinguishes certificate loss from local instability. Symbolic checks, endpoint tests and nonlinear simulations support implementation reproducibility without replacing the proofs. Symplectic gradient adjustment shares the resolvent's Euclidean interval, so no acceleration or covariance advantage is asserted.
@@ -26,7 +26,7 @@ Funding
 None.
 
 Data and code availability
-All numerical inputs are synthetic. Sources, code, settings and results: https://github.com/koffka-lab/common-quadratic-skew-gains, version v5.0.2-deds. Private; access available on request from Dr. Koffka Khan. Supporting materials will be made public upon publication.
+All numerical inputs are synthetic. Sources, code, settings and results: https://github.com/koffka-lab/common-quadratic-skew-gains, version v5.0.3-deds. Private; access available on request from Dr. Koffka Khan. Supporting materials will be made public upon publication.
 
 AI assistance
 OpenAI ChatGPT assisted with mathematical development, manuscript revision and preparation of computational scripts for this revision. The author is responsible for checking the arguments, references and results and for the final submitted content.

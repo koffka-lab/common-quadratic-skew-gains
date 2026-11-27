@@ -1,4 +1,4 @@
-Minor revision v5.0.2-deds — 27 November 2026
+Minor revision v5.0.3-deds — 27 November 2026
 
 The manuscript now identifies the original Euler tolerance as mixed absolute-relative and defines a scale-normalized residual without an additive denominator floor. The code reports resolution-limited cases separately. The affected suite was rerun: 40,000 resolved steps, zero resolution-limited steps and zero positive residuals; the largest signed residual is -5.91600e-5. Per-schedule results are supplied in the private repository.
 
