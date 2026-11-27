@@ -1,7 +1,7 @@
 # Common quadratic metrics and sharp strength bounds for state-dependent skew gains
 
 Koffka Khan, The University of the West Indies, St. Augustine.
-Revision v5.0.1-deds, 27 November 2026.
+Revision v5.0.2-deds, 27 November 2026.
 Target: Differential Equations and Dynamical Systems (Springer), Original Research, subscription route.
 
 The manuscript characterizes all constant common metrics under the stated periodic spanning hypotheses, exact finite-window block metrics, Euclidean strength boundaries, and deterministic/stochastic schedule conditions.
@@ -26,3 +26,5 @@ Sixteen symbolic identities and the rational witness check specific algebraic st
 ## Access
 
 This repository is private. Access is available on request from Dr. Koffka Khan, koffka.khan@sta.uwi.edu. Supporting materials will be made public upon publication. No public release of repository access is performed in this revision.
+
+The v5.0.2-deds minor revision adds `code/energy_check.py` and `results/euler_residuals.csv`. Resolution-limited checks are flagged, not counted as relative verification. Table 1 and Figure 3 distinguish the admissible and full polynomial-root widths. See RELEASE_NOTES.md for the three corrections.

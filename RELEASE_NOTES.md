@@ -1,3 +1,15 @@
+# v5.0.2-deds — minor revision, 27 November 2026
+
+Implemented the three requested review corrections:
+
+1. Corrected mixed absolute–relative tolerance wording; added a scale-normalized decrease residual, resolution guards, scale-invariance and deliberate-violation controls, and per-schedule residual outputs. All 40,000 steps are resolved, with no positive residuals; maximum signed residual -5.9160039181592415e-5. Resolution-limited checks are explicitly excluded from relative verification claims.
+2. Table 1 and Figure 3 now distinguish the actual admissible width from the untruncated polynomial-root width. At maximum strength 8 these are 6.351748 and 6.469519 after scaling; both share the stated large-strength limit.
+3. The growing-envelope stochastic theorem explicitly assumes deterministic gamma_n > 0 for every n.
+
+Reran the affected extension suite; unchanged base-suite results are retained from the previous verified revision. The theorem scope, restrictions and exclusions of acceleration/covariance claims are preserved. This is an author-requested revision, not an authenticated editorial acceptance.
+
+## Earlier revision history
+
 # v5.0.1-deds
 
 Prepared 27 November 2026 from NARWA_Skew_Gains_Submission_Package_v4 (latest available source package, modified 9 November 2026). The user reports rejection by Journal of Mathematical Analysis and Applications. This is a new-journal revision, not a response to an authenticated external referee report or a claim of editorial acceptance.

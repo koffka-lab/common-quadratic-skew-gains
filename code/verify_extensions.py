@@ -10,6 +10,7 @@ import mpmath as mp
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from energy_check import decrease_residual
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'results'; FIG=ROOT/'figures'
 OUT.mkdir(exist_ok=True); FIG.mkdir(exist_ok=True)
@@ -74,9 +75,9 @@ for theta in [1,2,4,8,16,64,256,1024,10000,1000000]:
     for e in [lo,hi]:
         residual=4*e-SS*SS+theta*SS*SS*(e+1)-theta*theta*SS*SS*(e-1)**2/4
         boundary_residual=max(boundary_residual,abs(residual))
-    rows.append([theta,float(max(SS*SS/4,lo)),float(hi),float((hi-lo)*mp.sqrt(theta)),float(lo)])
+    rows.append([theta,float(max(SS*SS/4,lo)),float(hi),float((hi-lo)*mp.sqrt(theta)),float(lo),float((hi-max(SS*SS/4,lo))*mp.sqrt(theta))])
 assert boundary_residual<mp.mpf('1e-50')
-write_csv('finite_window.csv',['theta','eta_lower','eta_upper','full_root_width_times_sqrt_theta','unclipped_eta_lower'],rows)
+write_csv('finite_window.csv',['theta','eta_lower','eta_upper','full_root_width_times_sqrt_theta','unclipped_eta_lower','admissible_width_times_sqrt_theta'],rows)
 # Rotating nonlinear example, stable O(p) gain; dense evaluation checked separately in base suite.
 aa=4.;bb=1.;SS=np.sqrt(17)/4;ww=np.array([aa,aa,bb])
 beta=(aa*aa+bb*bb-np.sqrt((aa*aa-bb*bb)**2+aa*aa*SS*SS))/2
@@ -88,18 +89,44 @@ def field(x,theta,noise=None):
     if noise is not None:f=f+noise
     gy=(f[...,-1]+theta*np.sum(kv*f[...,:2],axis=-1))/(1+theta**2*np.sum(kv*kv,axis=-1))
     return np.concatenate([f[...,:2]-np.asarray(theta)[...,None]*kv*gy[...,None],gy[...,None]],axis=-1)
+# Diagnostic controls: scale invariance, deliberate violation and resolution flags.
+for scale in [1., 1e-80, 1e-140]:
+    assert decrease_residual(np.array([scale]),np.array([.9*scale]),.1,np.ones(1))["residual"] < 0
+    assert decrease_residual(np.array([scale]),np.array([1.1*scale]),.1,np.ones(1))["residual"] > .1
+assert decrease_residual(np.array([1e-160]),np.array([.9e-160]),.1,np.ones(1))["reason"] == "underflow_scale"
+assert decrease_residual(np.ones(1),np.ones(1),1e-18,np.ones(1))["reason"] == "decrease_below_resolution"
+assert decrease_residual(np.zeros(1),np.zeros(1),.1,np.ones(1))["reason"] == "zero_state"
 steps=10000;policies={'fixed_0':lambda n:0.,'fixed_8':lambda n:8.,'switch_0_80':lambda n:80. if (n//25)%2 else 0.,'growing_sqrt':lambda n:np.sqrt(n+1)}
 states={k:np.array([2.,-1.5,2.]) for k in policies};trajectory=[];max_energy_increase=-np.inf
+diagnostics={name:{'checked':0,'resolution_limited':0,'max_signed_residual':-np.inf,
+                  'max_positive_residual':0.,'worst_iteration':None,
+                  'min_required_fraction':np.inf,'min_energy':np.inf} for name in policies}
 for n in range(steps+1):
     if n%100==0:trajectory.append([n]+[float(np.sum(ww*x*x)) for x in states.values()])
     if n==steps:break
     for name,fn in policies.items():
         x=states[name];theta=fn(n);g=field(x,theta);new=x-gamma*g
         oldv=np.sum(ww*x*x);newv=np.sum(ww*new*new)
-        required=gamma*(2-gamma*cc)*beta/(1+(theta*SS/2)**2)*np.sum(x*x)
+        coefficient=gamma*(2-gamma*cc)*beta/(1+(theta*SS/2)**2)
+        required=coefficient*np.sum(x*x)
+        # Original screen uses a MIXED absolute-relative tolerance.
         assert newv<=oldv-required+1e-12*(1+oldv)
+        check=decrease_residual(x,new,coefficient,ww); diag=diagnostics[name]
+        diag['min_energy']=min(diag['min_energy'],float(oldv),float(newv))
+        if check['resolved']:
+            diag['checked']+=1
+            rr=check['residual']
+            if rr>diag['max_signed_residual']:
+                diag['max_signed_residual']=rr;diag['worst_iteration']=n
+            diag['max_positive_residual']=max(diag['max_positive_residual'],rr)
+            diag['min_required_fraction']=min(diag['min_required_fraction'],check['required_fraction'])
+            assert rr<=1e-12, (name,n,check)
+        else:
+            diag['resolution_limited']+=1
         max_energy_increase=max(max_energy_increase,float(newv-oldv));states[name]=new
 write_csv('euler_schedules.csv',['iteration']+list(policies),trajectory)
+write_csv('euler_residuals.csv',['schedule']+list(next(iter(diagnostics.values()))),
+          [[name]+list(d.values()) for name,d in diagnostics.items()])
 # Explicit local instability above an allowed Euler step (not an optimality claim for our bound).
 J0=np.array([[4,1],[0,1.]])
 unstable_radius=max(abs(np.linalg.eigvals(np.eye(2)-.6*J0)))
@@ -117,10 +144,10 @@ write_csv('sa_growing.csv',['iteration','mean_squared_norm'],srows)
 plt.rcParams.update({'font.size':10,'pdf.fonttype':42,'ps.fonttype':42})
 fig,ax=plt.subplots(1,2,figsize=(10,3.6),layout='constrained')
 arr=np.array(rows);ax[0].semilogx(arr[:,0],arr[:,1],label='Lower ratio endpoint');ax[0].semilogx(arr[:,0],arr[:,2],label='Upper ratio endpoint');ax[0].axhline(1,color='gray',ls=':');ax[0].set(xlabel='Maximum strength',ylabel='Normalized block ratio');ax[0].legend(fontsize=8)
-ax[1].semilogx(arr[:,0],arr[:,3],label='Full root interval width × sqrt(strength)');ax[1].axhline(2*np.sqrt(8),color='gray',ls='--',label='Asymptotic limit');ax[1].set(xlabel='Maximum strength',ylabel='Scaled width');ax[1].legend(fontsize=8)
+ax[1].semilogx(arr[:,0],arr[:,3],label='Full polynomial-root width × sqrt(strength)');ax[1].semilogx(arr[:,0],arr[:,5],ls=':',label='Admissible width × sqrt(strength)');ax[1].axhline(2*np.sqrt(8),color='gray',ls='--',label='Asymptotic limit');ax[1].set(xlabel='Maximum strength',ylabel='Scaled width');ax[1].legend(fontsize=8)
 fig.savefig(FIG/'finite_window.pdf');plt.close(fig)
 fig,ax=plt.subplots(figsize=(7.5,3.6),layout='constrained');arr=np.array(trajectory)
 for j,key in enumerate(policies):ax.semilogy(arr[:,0],np.maximum(arr[:,j+1],1e-300),label=key.replace('_',' '))
 ax.set(xlabel='Iteration',ylabel='Quadratic energy',title='One certified Euler step across strength schedules');ax.legend(fontsize=8);fig.savefig(FIG/'euler_schedules.pdf');plt.close(fig)
-summary={'symbolic_identities':4,'random_parameter_cases':1200,'admissible_cases':valid,'inadmissible_endpoint_witnesses':invalid,'interior_sector_checks':points,'min_finite_window_slack':smallest_slack,'max_radial_update_ratio_to_bound':worst_coco_ratio,'endpoint_precision_digits':70,'max_boundary_polynomial_residual':str(boundary_residual),'euler':{'steps':steps,'beta0':beta,'C_star':cc,'step_upper_bound':2/cc,'step_used':gamma,'max_energy_increase':max_energy_increase,'final_energy':{k:float(np.sum(ww*x*x)) for k,x in states.items()},'unstable_root_radius_step_0_6':unstable_radius},'growing_sa':{'paths':trials,'steps':steps,'noise_sd':.2,'step':'.15/(1+n/200)^.7','predictable_strength':'2*(1+n/200)^.1 * (.5+.5*indicator(norm(x)>1))','final_mse':srows[-1][1]},'environment':{'python':platform.python_version(),'numpy':np.__version__,'scipy':scipy.__version__,'sympy':sp.__version__,'matplotlib':matplotlib.__version__,'seed':20261127,'device':'CPU'}}
+summary={'symbolic_identities':4,'random_parameter_cases':1200,'admissible_cases':valid,'inadmissible_endpoint_witnesses':invalid,'interior_sector_checks':points,'min_finite_window_slack':smallest_slack,'max_radial_update_ratio_to_bound':worst_coco_ratio,'endpoint_precision_digits':70,'max_boundary_polynomial_residual':str(boundary_residual),'euler':{'steps':steps,'beta0':beta,'C_star':cc,'step_upper_bound':2/cc,'step_used':gamma,'max_energy_increase':max_energy_increase,'decrease_checks':diagnostics,'normalized_tolerance':1e-12,'resolution_guard_eps':64,'resolution_guard_tiny':64,'final_energy':{k:float(np.sum(ww*x*x)) for k,x in states.items()},'unstable_root_radius_step_0_6':unstable_radius},'growing_sa':{'paths':trials,'steps':steps,'noise_sd':.2,'step':'.15/(1+n/200)^.7','predictable_strength':'2*(1+n/200)^.1 * (.5+.5*indicator(norm(x)>1))','final_mse':srows[-1][1]},'environment':{'python':platform.python_version(),'numpy':np.__version__,'scipy':scipy.__version__,'sympy':sp.__version__,'matplotlib':matplotlib.__version__,'seed':20261127,'device':'CPU'}}
 (OUT/'extensions.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary,indent=2))

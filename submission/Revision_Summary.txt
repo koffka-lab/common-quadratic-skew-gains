@@ -1,0 +1,9 @@
+Minor revision v5.0.2-deds — 27 November 2026
+
+The manuscript now identifies the original Euler tolerance as mixed absolute-relative and defines a scale-normalized residual without an additive denominator floor. The code reports resolution-limited cases separately. The affected suite was rerun: 40,000 resolved steps, zero resolution-limited steps and zero positive residuals; the largest signed residual is -5.91600e-5. Per-schedule results are supplied in the private repository.
+
+The finite-window table and figure now show both scaled widths. At strength 8, the admissible width is 6.351748 and the full polynomial-root width is 6.469519. Definitions and the eventual inactivity of the cutoff are explicit.
+
+The growing-envelope stochastic theorem now states gamma_n > 0 for every n. No claims of acceleration, covariance advantage or pairwise contraction have been introduced.
+
+This summary records the author's requested revisions; it is not a response to an authenticated journal decision.
