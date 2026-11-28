@@ -27,3 +27,4 @@ def decrease_residual(x, new, coefficient, weights):
               "decrease_below_resolution" if unresolved_decrease else "resolved")
     return {"residual": float(residual), "resolved": reason == "resolved",
             "reason": reason, "required_fraction": required_scaled / energy_scale}
+

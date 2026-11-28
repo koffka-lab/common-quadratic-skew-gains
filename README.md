@@ -1,32 +1,54 @@
 # Common quadratic metrics and sharp strength bounds for state-dependent skew gains
 
 Koffka Khan, The University of the West Indies, St. Augustine.
-Revision v5.0.3-deds, 27 November 2026.
-Target: Differential Equations and Dynamical Systems (Springer), Original Research, subscription route.
+Revision **v5.3.2-acta**, 28 November 2026.
+Target: **Acta Applicandae Mathematicae**.
 
-The manuscript characterizes all constant common metrics under the stated periodic spanning hypotheses, exact finite-window block metrics, Euclidean strength boundaries, and deterministic/stochastic schedule conditions.
+The expansion proves the common-metric characterization for constant symmetric positive-definite transverse drift A, with common metrics proportional to diag(A,b). It gives exact finite-window conditions for drift-aligned metrics and an anisotropic sufficient Euler comparison. Two-sided inverse-square-root interval collapse is restricted to 0<S<2b; critical and supercritical regimes are stated separately. The scalar-family sharp constants and Euclidean strength intervals remain separately stated.
 
-## Files
+## Replacement evaluator and limitations
 
-- `source/manuscript.tex`: complete editable paper with included proof sections and bibliography.
-- `manuscript/Common_Quadratic_Skew_Gains_Revised.pdf`: compiled paper.
-- `code/`: reproducible symbolic and numerical checks, and build scripts.
-- `inputs/settings.json`: experiment settings and input-generation provenance.
-- `results/`: regenerated CSV/JSON outputs, including failures of inadmissible certificates.
-- `figures/`: regenerated plots.
-- `submission/`: cover letter and submission metadata.
-- `RELEASE_NOTES.md`: substantive changes, target rationale and validation scope.
+`code/certified_resolvent.py` is the default gain evaluator in the expanded experiments. It uses exact rational intermediates for supplied finite binary64 inputs, then verifies each finite output's nearest-even rounding. Output overflow is an explicit exception. Genuine final underflow is permitted; field evaluation and outer-step errors are outside the guarantee. The implementation is substantially slower than the binary64 alternatives in the recorded timings. Rational-operation counts are not bit-complexity bounds.
 
-## Reproduce
+`code/stable_resolvent.py` is the historical scaled binary64 baseline. It is retained to reproduce earlier results and the documented projection/intermediate-underflow failures. It is not the replacement or a universally reliable implementation.
 
-Use Python 3.12 and install `requirements.txt`. Run `python code/run_all.py` from any directory. A standard TeX Live installation with pdfLaTeX and BibTeX builds the paper via `python code/build_manuscript.py`. No external dataset or GPU is needed. Results record the tested software versions and fixed seeds. Floating-point values can vary slightly across platforms; elapsed times are not deterministic.
+## Exact revision and reproduction
 
-Sixteen symbolic identities and the rational witness check specific algebraic steps. Numerical screens, endpoint residuals and trajectories do not constitute formal proof verification. The written proofs establish the universal claims under their assumptions.
+Before regenerating outputs, run `python code/verify_archive.py` to verify every supplied payload file against `REVISION_MANIFEST.json`. Rebuilt PDF timestamps and timing measurements need not reproduce byte-for-byte. The manifest excludes itself and build intermediates.
 
-## Access
+Use Python 3.12 and install `requirements.txt`. The recorded environment uses Python 3.12.14. With a working TeX Live installation:
 
-This repository is private. Access is available on request from Dr. Koffka Khan, koffka.khan@sta.uwi.edu. Supporting materials will be made public upon publication. No public release of repository access is performed in this revision.
+```
+python code/run_expansion.py
+python code/build_manuscript.py
+python code/build_submission.py
+```
 
-The v5.0.2-deds minor revision adds `code/energy_check.py` and `results/euler_residuals.csv`. Resolution-limited checks are flagged, not counted as relative verification. Table 1 and Figure 3 distinguish the admissible and full polynomial-root widths. See RELEASE_NOTES.md for the three corrections.
+For the complete historical and expanded pipeline, use `python code/run_all.py` first. Timings use one BLAS thread and should run without competing CPU jobs.
 
-The v5.0.3-deds journal-preparation revision uses full DOI links, journal-style captions and legible vector artwork. `code/format_figures.py` generates the four manuscript figures from the stored CSV results as Fig1–Fig4 in PDF and EPS formats (Matplotlib). It runs last in the reproduction workflow.
+- `source/anisotropic.tex`: complete anisotropic common-metric cone, finite windows and consequences.
+- `source/certified_kernel.tex`: exact-input contract, accuracy/cost comparisons and expanded experiments.
+- `code/verify_kernel_v53.py`: 141-input accuracy panel, exact residuals, rounding cells, ties and output overflow.
+- `code/verify_anisotropic_v53.py`: symbolic, finite-window and nonlinear-state checks.
+- `code/benchmark_kernel_v53.py`: complete-call timings at six dimensions and three strengths.
+- `code/verify_euler_v53.py`: 24 matched trajectories, 72,000 updates, full per-update energy/resolution traces.
+- `inputs/expansion_v53.json`: new fixed settings and seed.
+- `results/*v53*`: raw and summarized expansion outputs.
+- `results/revision_v52*` and `results/revision_v521*`: retained earlier revision studies.
+- `source/Fig1` through `source/Fig6`: manuscript artwork.
+- `manuscript/Common_Quadratic_Skew_Gains_Revised.pdf`: matching compiled manuscript.
+- `submission/`: aligned author documents.
+
+The replacement's 21 correctly underflowed components and five all-zero output vectors remain counted. Its full-panel maximum relative norm error is one; the small reported maximum for normal-scale reference norms is a separately restricted statistic. The scaled and dense comparison methods' unavailable and inaccurate results are retained. The 11,824 resolution-limited new Euler checks are excluded from the 60,176 resolved checks. These counts are numerical evidence, not proof of universal finite-precision convergence.
+
+## Public supplementary materials
+
+The materials are publicly available at [https://github.com/koffka-lab/common-quadratic-skew-gains](https://github.com/koffka-lab/common-quadratic-skew-gains). The exact version accompanying the manuscript is [release v5.3.2-acta](https://github.com/koffka-lab/common-quadratic-skew-gains/releases/tag/v5.3.2-acta). Download the computational archive from `downloads/Acta_Computational_Revision_v532.zip`, or clone the repository and check out tag `v5.3.2-acta`. Run `python code/verify_archive.py` before regenerating outputs. No access request is required.
+
+## Minor-revision checks
+
+Run `python code/verify_revision_v531.py` for the exact coupling-boundary checks and 48 independent rational solves. The timing panel was refreshed for v5.3.1; its JSON records processor and NumPy BLAS/LAPACK build metadata. Other v5.3 study outputs retain their original version labels. The 72,000 updates are trajectory observations, not independent accuracy trials.
+
+## Publication of the supplement
+
+Version v5.3.2 changes public access and repository references only. Its scientific content and recorded results match v5.3.1. The current archive manifest covers the delivered revision; older checksum lists and historical notes retained in the repository concern earlier versions.

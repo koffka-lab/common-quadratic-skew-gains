@@ -1,0 +1,76 @@
+\section{An exact-input replacement kernel and expanded experiments}\label{sec:certifiedkernel}
+The binary64 projection failures motivate a different evaluation contract. The replacement kernel interprets the supplied finite binary64 entries of $f$, $k$ and $\theta\geq0$ as exact rational numbers, solves the rank-two equations using arbitrary-size integers, and rounds only the final components. It is the default evaluator in the expanded experiments; the scaled and dense binary64 evaluations are retained as comparisons. Exact rational arithmetic is standard, and the contribution here is an explicit accuracy contract and its implementation for this gain, rather than a new general linear-system algorithm.
+
+\begin{proposition}[Correct rounding for supplied binary64 inputs]\label{prop:exactkernel}
+Let $f\in\mathbb R^{p+1}$, $k\in\mathbb R^p$ and $\theta\geq0$ have finite binary64 entries, interpreted exactly, and put $K=\left(\begin{smallmatrix}0&k\\-k^T&0\end{smallmatrix}\right)$. Evaluate in rational arithmetic
+\begin{equation}\label{eq:exactkernel}
+ d=1+\theta^2\sum_i k_i^2,\qquad
+ g_y=\frac{f_y+\theta\sum_i k_if_{z,i}}{d},\qquad
+ g_{z,i}=f_{z,i}-\theta k_i g_y.
+\end{equation}
+These are the exact components of $(I+\theta K)^{-1}f$. Rounding each to nearest binary64, with ties to even, gives $\widehat g$ whenever the rounded components are finite. An exact comparison with the two neighbouring representable numbers certifies each rounding decision. With unit roundoff $\epsilon_u=2^{-53}$,
+\[
+ |\widehat g_i-g_i|\leq\epsilon_u|g_i|+2^{-1075},\qquad
+ \|\widehat g-g\|_2\leq\epsilon_u\|g\|_2+\sqrt{p+1}\,2^{-1075}.
+\]
+\end{proposition}
+\begin{proof}
+Every finite binary64 number is a rational number with a power-of-two denominator. Thus all sums and products in~\eqref{eq:exactkernel} are rational, and $d\geq1$. Substitution gives $g_z+\theta kg_y=f_z$ and $g_y-\theta k^Tg_z=f_y$, proving the solve identity without projection or intermediate rounding. A candidate rounded value is nearest if its exact distance to the rational component is no larger than either adjacent representable value's distance. At a midpoint, the candidate with an even low significand bit is selected. The implementation also checks the finite-overflow rounding threshold. The ordinary half-spacing bound gives relative error at most $\epsilon_u$ for normal results, while the subnormal spacing gives absolute error at most $2^{-1075}$. The displayed component bound covers both cases; the vector bound follows from the triangle inequality.
+\end{proof}
+
+The implementation uses exact float-to-rational conversion and rational operations supplied by Python's standard library~\cite{pythonfractions}, followed by explicit nearest-neighbour and tie checks. It raises an overflow exception if a component would round outside the finite range. It needs $O(p)$ rational operations and $O(p)$ stored numbers, but their bit lengths vary with dimension and input exponents; this is not a linear bit-complexity or binary64-cost claim. No finite norm of $k$ or finite binary64 product $\theta\|k\|$ is required. The subtraction in~\eqref{eq:exactkernel} is harmless when carried out exactly, including the intermediate-underflow witness. Genuine final underflow remains possible and may produce relative error one. The guarantee concerns the supplied field and skew entries; it does not remove errors in evaluating $u$, $v$ or $F_A$, or in the outer update $x-\gamma\widehat g$. It is not a finite-precision convergence theorem.
+
+\subsection{Accuracy and runtime comparisons}
+The expanded accuracy panel has 141 inputs: 120 combinations of dimensions $1$, $2$ and $8$, eight strengths from zero to $10^{308}$, and five field/skew scaling pairs; twelve mostly active inputs; three intermediate-underflow inputs; and six extreme-value cases. The scale pairs include factors $10^{-200}$ and $10^{200}$; the extreme cases include subnormal entries and skew norms or strength products outside the finite binary64 range. Dense reference systems are solved at 1,500 decimal digits using the same binary64 input values. For every case the exact rational result also has zero system residual in rational arithmetic. All 617 output components satisfy independent neighbouring-value rounding checks. Eight signed midpoint tests cover ties, including subnormals, and a separate output-overflow case is correctly rejected.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Accuracy diagnostics on the 141-input panel. The final column restricts the reference vector norm to at least the smallest positive normal binary64 number; it is not a universal error bound for either comparison method. Unavailable results remain counted.}\label{tab:kernelaccuracy}
+\begin{tabular}{lrrr}\toprule
+Evaluator & Finite outputs & Unavailable & Maximum relative norm error\\\midrule
+Exact rational, then round & 141 & 0 & $8.99\times10^{-17}$\\
+Scaled binary64 & 140 & 1 & $1.00\times10^{84}$\\
+Dense binary64 & 128 & 13 & $5.86\times10^{82}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+The replacement recovers the active-plane components near $1.26\times10^{-31}$. It also retains the contribution near $10^{-100}$ lost through intermediate underflow. In the full panel, 21 nonzero exact components correctly round to zero, and five cases have all-zero rounded outputs. Consequently the maximum relative norm error over all replacement cases is one; these cases are retained, not removed as unsuccessful solves. The finite-output counts and the restricted error comparison in Table~\ref{tab:kernelaccuracy} must be read together with this final-underflow qualification. The maximum restricted error of the replacement is approximately $8.994\times10^{-17}$. The other methods' very large errors arise on deliberately ill-conditioned or mostly active inputs and do not describe their typical accuracy.
+
+Runtime measurements use dimensions $1$, $2$, $8$, $32$, $128$ and $512$, strengths $1$, $10^{16}$ and $10^{200}$, one warm-up and five timed complete calls per setting, with one BLAS thread. The host reports an AMD EPYC 9V74 80-Core Processor; NumPy 2.3.5 uses OpenBLAS 0.3.30 for BLAS and LAPACK, with 64-bit integer interfaces. The archived timing metadata records the processor, backend configuration, Python version and thread settings. Input conversion and rounding checks are included; reference-solution construction is excluded. At strength $10^{16}$ and $p=2$, median times in milliseconds are approximately $0.0557$ for the replacement, $0.0160$ for the scaled evaluator and $0.00710$ for the dense solve. At $p=512$, they are approximately $9.08$, $0.0384$ and $3.94$, respectively. These observations expose the accuracy--cost tradeoff: the replacement is substantially slower, particularly against the $O(p)$ binary64 implementation. They do not support a speed advantage. Figure~\ref{fig:kernel} and the recorded timing ranges supplement these single-host medians.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{Fig5.pdf}
+\caption{Replacement-kernel diagnostics: left, relative vector-norm error on the exactly active input as strength varies; right, median complete-call time at strength $10^{16}$. The accuracy panel is adversarial, and the runtime panel is a finite single-host comparison}\label{fig:kernel}
+\end{figure}
+
+\subsection{Anisotropic certificates and matched trajectories}
+Three symbolic matrix checks independently construct the anisotropic update form, its drift-aligned generalization and the active determinant polynomial. A 600-case study varies dimensions $2$, $4$ and $8$, anisotropy ratios $1$, $4$, $16$ and $64$, coupling, longitudinal drift, normalized metric ratio and window size. The exact endpoint criterion classifies 274 windows as feasible; all 5,480 sampled interior sector checks satisfy the stated sufficient constant within the disclosed tolerance. The smallest normalized slack is approximately $3.74\times10^{-8}$. Each of the other 326 cases has a nonpositive endpoint root direction within the numerical tolerance. These are finite implementation checks of the proved criterion, not a statistical estimate of metric feasibility.
+
+An additional 1,200 nonlinear states cover twelve dimension/anisotropy configurations, with orthogonally rotated positive-definite drifts, $h(z)=z_1+0.2\sum_{j=2}^p\sin z_j$, $u(y)=2\tanh(y/2)$ and $b=1$. The five strengths are $0$, $1$, $10$, $10^4$ and $10^{16}$. All sampled weighted drifts satisfy~\eqref{eq:anisotropicdrift} within tolerance, with minimum normalized slack approximately $0.00731$. Neither finite screening nor the exact-input kernel substitutes for the all-state proof.
+
+Matched trajectories compare the scaled and replacement kernels on the original scalar model and on two anisotropic models. The latter use the original rotating gate and gradient, $b=1$, and
+\[
+ A=Q\operatorname{diag}(1,\lambda)Q^T,\quad
+ Q=\begin{pmatrix}\cos0.4&-\sin0.4\\\sin0.4&\cos0.4\end{pmatrix},\quad
+ \lambda\in\{4,16\}.
+\]
+Each run starts at $(2,-1.5,2)$, uses 3,000 steps of size $0.9(2/C_A)$, and follows one of the four previously specified strength schedules. This gives 24 runs and 72,000 updates. The scaled energy diagnostic is extended to $x^TW_Ax$ with the anisotropic drift coefficient. There are 60,176 resolved checks with no positive residual violation; 11,824 resolution-limited checks remain excluded. The largest relative difference between the two final state vectors is approximately $4.49\times10^{-14}$. Thus the replacement is consistent with the scaled evaluator in these moderate-input trajectories while addressing the separate adversarial evaluation failures.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Final computed energies for the replacement evaluator after 3,000 steps. U denotes energy underflow. All configurations use the same initial state and schedules, but their sufficient step sizes differ; these are not matched-cost performance rankings.}\label{tab:anisotropiceuler}
+\begin{tabular}{lrrr}\toprule
+Schedule & $A=4I$ & Eigenvalues $(1,4)$ & Eigenvalues $(1,16)$\\\midrule
+Zero & U & U & $5.94\times10^{-216}$\\
+Eight & $2.01\times10^{-190}$ & $5.43\times10^{-139}$ & $1.78\times10^{-36}$\\
+Switching & U & U & $1.11\times10^{-93}$\\
+Growing & $1.35\times10^{-42}$ & $2.20\times10^{-34}$ & $5.59\times10^{-9}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+The step sizes are approximately $0.305988$ for $A=4I$ and the $(1,4)$ spectrum, and $0.0812054$ for the $(1,16)$ spectrum. The anisotropic $C_A$ is a sufficient bound; no claim of its optimality for these particular rotating fields is made. Figure~\ref{fig:anisotropiceuler} illustrates the replacement trajectories. These experiments do not establish asymptotic rates, finite-precision convergence for arbitrary schedules, or acceleration relative to an untransformed method.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{Fig6.pdf}
+\caption{Anisotropic quadratic energies using the replacement evaluator and the sufficient Euler step: left, spectrum $(1,4)$; right, spectrum $(1,16)$. Energies below the smallest positive normal binary64 value are omitted from the logarithmic display; all computed energies and resolution flags are retained in the outputs}\label{fig:anisotropiceuler}
+\end{figure}

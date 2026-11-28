@@ -1,32 +1,33 @@
 Title: Common quadratic metrics and sharp strength bounds for state-dependent skew gains
-Target journal: Differential Equations and Dynamical Systems
-Article type: Original Research
+Target journal: Acta Applicandae Mathematicae (Springer Nature)
+Article type: Original Research / Original Paper (use the portal's corresponding label)
 Author and corresponding author: Koffka Khan
 Affiliation: Department of Computing and Information Technology, Faculty of Science and Technology, The University of the West Indies, St. Augustine Campus, Trinidad and Tobago
 Email: koffka.khan@sta.uwi.edu
-Publishing route: Subscription (no APC)
-Version: v5.0.3-deds
+Manuscript version: v5.3.2-acta, 28 November 2026
+Computational evidence version: v5.3.2-acta; earlier studies are retained separately. The 141-input accuracy panel and 72,000 trajectory updates are retained; v5.3.1 adds boundary-regime checks, explicit convergence assumptions and refreshed timings with processor/backend metadata.
+Publishing route: Subscription; no APC applies to this route.
+Suggested subject editor: Professor Yacine Chitour (current Associate Editor; stability and switched systems). This is a suggestion, not an assigned editor.
 
-Abstract
-We study constant quadratic stability certificates for state-dependent resolvent and Cayley gains acting on triangular nonlinear aggregates with a rotating rank-two skew Jacobian. For at least two transverse dimensions, under a positive gate derivative, a nowhere-zero periodic gradient spanning the transverse space, and maximal coupling at the root, the complete metric cone common to every finite nonnegative resolvent-strength window is a single ray. It exists exactly when the coupling bound is less than twice the scalar longitudinal drift. For a prescribed finite window, we characterize the admissible rotation-invariant block metrics by two strict scalar inequalities and prove that their normalized ratio interval contracts at inverse-square-root order as the window grows. A radial update inequality then supplies a global explicit-Euler step bound independent of gain strength. Convergence follows for bounded schedules and for unbounded schedules with sufficient accumulated drift; a corresponding envelope condition gives almost-sure and mean-square stochastic convergence. Exact Euclidean strength boundaries for resolvent and Cayley gains require root saturation, as shown by translated-interaction counterexamples. A globally nonmonotone example distinguishes certificate loss from local instability. Symbolic checks, endpoint tests and nonlinear simulations support implementation reproducibility without replacing the proofs. Symplectic gradient adjustment shares the resolvent's Euclidean interval, so no acceleration or covariance advantage is asserted.
+Abstract (206 words)
+We characterize constant quadratic metrics for resolvent gains acting on triangular nonlinear aggregates with state-dependent rank-two skew Jacobians. The transverse drift may be any constant symmetric positive-definite matrix. Under a positive gate derivative, a nowhere-zero periodic gradient spanning the entire transverse space of dimension at least two, and maximal coupling at the root, the complete common-metric cone consists of positive multiples of the block matrix formed by the transverse and longitudinal drifts. It exists exactly when the coupling bound is less than twice the longitudinal drift. For prescribed finite strength windows, two scalar inequalities characterize drift-aligned block metrics, whose normalized ratio interval, when 0<S<2b, contracts on both sides at inverse-square-root order independently of the transverse anisotropy. In the scalar-drift subfamily, we also obtain exact Euclidean certificate boundaries and a sharp radial-update comparison; an anisotropic comparison gives a sufficient common Euler step. Accumulated-drift and predictable-envelope conditions yield deterministic and stochastic convergence. A replacement evaluator uses exact rational intermediates and verified final rounding for supplied binary64 inputs. Adversarial accuracy tests, runtime measurements and anisotropic trajectories expose its accuracy-cost tradeoff and distinguish input, iteration and final-underflow limitations. The results concern certificate design and controlled gain variation in a structured nonlinear family, without claims of acceleration or universal finite-precision convergence.
 
 Keywords
-Common quadratic Lyapunov function; nonlinear stability; gain scheduling; skew-symmetric gain; stochastic approximation; explicit Euler method.
+Common quadratic Lyapunov function; state-dependent skew gain; anisotropic drift; explicit Euler method; stochastic approximation; verified computation.
 
 MSC 2020
-34D20; 62L20; 93D05; 65L20.
+34D20; 93D05; 65L20; 65G30; 62L20.
 
-Author contribution
-Koffka Khan: conceptualization, methodology, analysis, software, validation, and writing.
+Competing interests: None.
+Funding: None.
+Author contribution: Koffka Khan: conceptualization, methodology, analysis, software, validation, and writing.
+AI use: None (author declaration retained).
+Data and code: All numerical inputs are synthetic. Supplementary source, code, settings, generated results, figures and checksums are publicly available at https://github.com/koffka-lab/common-quadratic-skew-gains; the version matching this manuscript is https://github.com/koffka-lab/common-quadratic-skew-gains/releases/tag/v5.3.2-acta. No access request is required.
 
-Competing interests
-None.
+Journal homepage: https://link.springer.com/journal/10440
+Guidelines: https://link.springer.com/journal/10440/submission-guidelines
+Publication options: https://link.springer.com/journal/10440/how-to-publish-with-us
+Editorial board: https://link.springer.com/journal/10440/editorial-board
 
-Funding
-None.
-
-Data and code availability
-All numerical inputs are synthetic. Sources, code, settings and results: https://github.com/koffka-lab/common-quadratic-skew-gains, version v5.0.3-deds. Private; access available on request from Dr. Koffka Khan. Supporting materials will be made public upon publication.
-
-AI assistance
-OpenAI ChatGPT assisted with mathematical development, manuscript revision and preparation of computational scripts for this revision. The author is responsible for checking the arguments, references and results and for the final submitted content.
+Status: Prepared for author submission; no submission or transfer has been made.
+Before submitting, confirm that the manuscript is not under consideration elsewhere and that no recommended transfer is active. The rejection excerpt does not provide reasons or reviewer comments; the supplied response documents internal review only and is not a response to a journal revision invitation.

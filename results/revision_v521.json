@@ -1,0 +1,38 @@
+{
+  "version": "v5.2.1-acta",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "mpmath": "1.3.0",
+  "precision_decimal_digits": 400,
+  "projection_cases": 12,
+  "underflow_cases": 3,
+  "projection_witness": {
+    "theta": 1e+16,
+    "inactive_fraction": 0,
+    "computed_z1": 8.881784197001254e-16,
+    "computed_z2": 8.881784197001254e-16,
+    "computed_y": 1.2566370614359171e-15,
+    "reference_z1": "1.256637061435917246399185387417648931895e-31",
+    "reference_z2": "1.256637061435917246399185387417648931895e-31",
+    "reference_y": "1.256637061435917246399185387417648931895e-15",
+    "relative_vector_norm_error": 0.9995519036433211,
+    "reference_linear_solve_discrepancy": "5.5899866e-389"
+  },
+  "max_projection_relative_vector_norm_error": 9.99551903643321e+83,
+  "max_reference_linear_solve_discrepancy": "5.48105224836e-305",
+  "intermediate_underflow_witness": {
+    "theta": 1e+200,
+    "field_component": 1e+300,
+    "computed_c0": 0.0,
+    "reference_c0": "1.000000000000000060533755574979279429303e-400",
+    "computed_z": 0.0,
+    "reference_z": "1.000000000000000113038515830183702856317e-100",
+    "computed_y": 1e+100,
+    "reference_y": "1.000000000000000082771638042694061094469e+100",
+    "component_relative_error": 1.0,
+    "illustrative_reordered_product": 1e-100,
+    "final_reference_z_is_normal": true,
+    "coefficient_rounded_to_zero": true
+  },
+  "interpretation": "Large errors are exposed limitations. No all-input normwise or componentwise accuracy claim. The Euler energy guards do not certify kernel evaluation accuracy."
+}

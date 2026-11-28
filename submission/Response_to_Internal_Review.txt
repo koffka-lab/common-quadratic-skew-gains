@@ -1,0 +1,18 @@
+MINOR-REVISION RESPONSE - v5.3.2-acta
+28 November 2026
+Target: Acta Applicandae Mathematicae
+
+Finite-window asymptotics
+The anisotropic finite-window theorem now explicitly restricts the two-sided inverse-square-root collapse to 0<S<2b. The endpoint inequalities retain their broader domain. A new remark explains that at S=2b the admissible interval approaches one only from above, while for S>2b it becomes empty for sufficiently large windows. The example b=1, S=3, Theta=100 is established exactly: at eta=9/4 the endpoint polynomial is -32231.25 and its derivative is -55346; concavity excludes every larger eta. The abstract, introduction, conclusions, cover letter and metadata use the same qualification.
+
+Explicit convergence assumptions
+The anisotropic corollary now defines the drift function, growth constant and smallest/largest metric eigenvalues. It states the deterministic Euler step restriction and accumulated-drift condition, as well as the measurable locally bounded continuous-time schedule condition. The stochastic statement specifies the filtration, predictability, initial second moment, conditional zero-mean innovation, conditional variance bound, deterministic positive step sizes and deterministic strength envelope. Both required summability conditions and the conditional second-moment recursion are displayed. The anisotropic Euler constant remains sufficient; no new sharpness or necessity claim is made.
+
+Numerical evaluation and diagnostics
+The replacement kernel and its accuracy contract are unchanged. A targeted verification script confirms the critical-coupling polynomial identity and the supercritical example exactly. Forty-eight independent full rational Gaussian-elimination solves agree with the rank-two formulas. These are focused verification checks, not a new general accuracy study. The existing 141-input panel, 617 rounding checks and 72,000 trajectory updates retain their stated limits; 11,824 resolution-limited energy checks remain excluded.
+
+Timing reproducibility
+The 54-row timing study was rerun, recording the AMD EPYC 9V74 80-Core Processor, NumPy 2.3.5 and OpenBLAS 0.3.30 BLAS/LAPACK configuration, Python/platform versions and single-thread environment settings. The timing figure and quoted medians match this refreshed run. The substantial runtime cost of rational evaluation remains explicit. Single-host observations are not universal performance rankings.
+
+Revision consistency
+The manuscript, author documents, scripts, results and checksums are packaged as v5.3.2-acta. Earlier scientific experiments are retained with their original version labels; the timing metadata identifies its new revision and original input-settings version. The preceding v5.3.0 package is preserved separately. The supplementary materials are published through the public GitHub release v5.3.2-acta. No journal submission has been performed. This document addresses internal review and does not represent an editorial decision.

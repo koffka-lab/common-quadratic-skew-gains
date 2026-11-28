@@ -1,3 +1,35 @@
+# v5.3.2-acta - public supplementary materials, 28 November 2026
+
+Published the complete supplementary materials for Acta Applicandae Mathematicae at https://github.com/koffka-lab/common-quadratic-skew-gains/releases/tag/v5.3.2-acta. Updated the manuscript and submission documents to refer to the public repository and matching release. Removed request-only and future-publication access wording. Mathematical statements, computational kernels, settings and recorded scientific results are unchanged from v5.3.1-acta. The current computational archive includes the matching compiled manuscript and file checksums.
+
+# v5.3.1-acta - 28 November 2026
+
+Restricted two-sided finite-window collapse to 0<S<2b and described the one-sided critical regime and eventual supercritical emptiness. Made anisotropic Euler, continuous-time and stochastic convergence assumptions explicit, including the conditional moment recursion. Added exact boundary checks and 48 independent rational full-system solves. Recorded processor/backend metadata, reran the timing panel and updated the timing figure and quoted medians. Earlier scientific experiment outputs and the replacement kernel are unchanged. Updated manuscript and author documents; exact current checksums are supplied in REVISION_MANIFEST.json.
+
+# v5.3.0-acta - 28 November 2026
+
+Expanded the complete common-metric cone and finite-window criterion to arbitrary constant symmetric positive-definite transverse drift. Added an anisotropic sufficient Euler comparison. The scalar-family sharpness claims remain restricted to their proved setting.
+
+Added an exact-input replacement evaluator using rational intermediates and checked nearest-even binary64 rounding. Added 141-input three-method accuracy comparisons, 617 component checks, eight signed midpoint tests and an output-overflow test. Added 54 timing rows, 600 anisotropic window cases, 1,200 nonlinear states and 24 matched trajectories (72,000 updates). The complete energy/resolution trace is retained. Runtime costs, correctly underflowed outputs and unresolved energy checks are explicitly reported.
+
+Added Fig5/Fig6 and updated the abstract, introduction, discussion and author documents. Current checksums are in REVISION_MANIFEST.json; the exact archive is supplied by the author without assuming a new remote branch.
+
+# v5.2.1-acta - 28 November 2026
+
+Added twelve adversarial projection diagnostics and three intermediate-coefficient-underflow cases, with matched-input 400-digit references. The periodic full-spanning witness at strength 1e16 has relative vector-norm error approximately 0.999552. A separate coefficient-underflow witness loses a normal contribution near 1e-100. These are explicit limitations of the retained evaluator, not accuracy passes. The manuscript distinguishes these failures from final-update and energy underflow, and from the Euler diagnostic guards.
+
+Added the formal numbered citation for the low-rank SGA comparison and rebuilt the bibliography. All principal theorems and earlier numerical studies are retained. The exact author-provided revision archive contains the source, compiled paper, scripts, settings, recorded outputs and current checksums; verify it with python code/verify_archive.py before regenerating outputs. No new GitHub branch is required to access the author-provided archive.
+
+# v5.2.0-acta — 28 November 2026
+
+Target updated to Acta Applicandae Mathematicae. All principal metric and finite-window results are retained. Added a zero-gain exponential-stability proof, an optimal uniform radial-update constant for the fixed metric under root saturation, and its sufficient Euler-step consequence. Numerical constants for the rotating example are C_sharp=5.8825906006 and 2/C_sharp=0.3399862638. C_old=94.9170118354 remains the identifier for the earlier conservative study.
+
+Added a scaled active-plane implementation, a five-identity symbolic check, 600 parameter cases / 12,000 sector checks, 27 full 400-digit reference solves, explicit cancellation/overflow witnesses, and 80,000 new comparative Euler updates. Of the 40,000 sharper-step checks, 17,706 are resolved and 22,294 are underflow-scale; only resolved checks contribute to the no-positive-violation statement. The 40,000 conservative-step checks using the new kernel are resolved.
+
+The abstract distinguishes certification from stability, sufficiency from necessity, full transverse spanning, and resolvent metric classification from Cayley Euclidean intervals. The manuscript and metadata identify the same exact revision archive. See REVISION_MANIFEST.json for current file checksums. The old SHA256SUMS.json is historical, not a checksum list for current files.
+
+## Earlier revisions (historical record)
+
 # v5.0.3-deds — journal preparation, 27 November 2026
 
 Checked the current target-journal scope and author instructions. Retained the theorem-led nonlinear-stability framing and all mathematical qualifications. Converted DOI entries to full hyperlinks; set figure labels and captions to the journal style; prepared Fig1–Fig4 as vector PDF/EPS artwork with embedded fonts, readable lettering, panel labels and distinct line patterns. The plotting script uses the recorded CSV data without changing numerical results. Confirmed abstract length, keyword count, author information, declarations and complete editable sources. Recompiled and inspected the final PDF; the computational validation from v5.0.2 remains applicable.
@@ -48,3 +80,4 @@ The manuscript links only to the repository for reproducibility. No numbered ext
 ## Packaging correction
 
 The v5.0.1-deds release preserves the exact generated CSV bytes so the repository and downloadable reproducibility archive match SHA256SUMS.json. The earlier v5.0.0-deds upload normalized CSV line endings; numerical values were unchanged. Use v5.0.1-deds for this final revision.
+

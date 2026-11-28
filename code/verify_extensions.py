@@ -78,7 +78,9 @@ for theta in [1,2,4,8,16,64,256,1024,10000,1000000]:
     rows.append([theta,float(max(SS*SS/4,lo)),float(hi),float((hi-lo)*mp.sqrt(theta)),float(lo),float((hi-max(SS*SS/4,lo))*mp.sqrt(theta))])
 assert boundary_residual<mp.mpf('1e-50')
 write_csv('finite_window.csv',['theta','eta_lower','eta_upper','full_root_width_times_sqrt_theta','unclipped_eta_lower','admissible_width_times_sqrt_theta'],rows)
-# Rotating nonlinear example, stable O(p) gain; dense evaluation checked separately in base suite.
+# Legacy conservative-step study with the original subtractive O(p) evaluator.
+# Finite-range comparisons appear in the base suite; v5.2 uses stable_resolvent.py
+# for the new scaled-kernel diagnostics. No unrestricted accuracy claim is made.
 aa=4.;bb=1.;SS=np.sqrt(17)/4;ww=np.array([aa,aa,bb])
 beta=(aa*aa+bb*bb-np.sqrt((aa*aa-bb*bb)**2+aa*aa*SS*SS))/2
 L=np.linalg.norm([[aa,SS],[0,bb]],2);cc=max(aa,bb)*L*L/beta;gamma=.9*2/cc
@@ -151,3 +153,4 @@ for j,key in enumerate(policies):ax.semilogy(arr[:,0],np.maximum(arr[:,j+1],1e-3
 ax.set(xlabel='Iteration',ylabel='Quadratic energy',title='One certified Euler step across strength schedules');ax.legend(fontsize=8);fig.savefig(FIG/'euler_schedules.pdf');plt.close(fig)
 summary={'symbolic_identities':4,'random_parameter_cases':1200,'admissible_cases':valid,'inadmissible_endpoint_witnesses':invalid,'interior_sector_checks':points,'min_finite_window_slack':smallest_slack,'max_radial_update_ratio_to_bound':worst_coco_ratio,'endpoint_precision_digits':70,'max_boundary_polynomial_residual':str(boundary_residual),'euler':{'steps':steps,'beta0':beta,'C_star':cc,'step_upper_bound':2/cc,'step_used':gamma,'max_energy_increase':max_energy_increase,'decrease_checks':diagnostics,'normalized_tolerance':1e-12,'resolution_guard_eps':64,'resolution_guard_tiny':64,'final_energy':{k:float(np.sum(ww*x*x)) for k,x in states.items()},'unstable_root_radius_step_0_6':unstable_radius},'growing_sa':{'paths':trials,'steps':steps,'noise_sd':.2,'step':'.15/(1+n/200)^.7','predictable_strength':'2*(1+n/200)^.1 * (.5+.5*indicator(norm(x)>1))','final_mse':srows[-1][1]},'environment':{'python':platform.python_version(),'numpy':np.__version__,'scipy':scipy.__version__,'sympy':sp.__version__,'matplotlib':matplotlib.__version__,'seed':20261127,'device':'CPU'}}
 (OUT/'extensions.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary,indent=2))
+

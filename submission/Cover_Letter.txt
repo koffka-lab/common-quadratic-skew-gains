@@ -1,24 +1,26 @@
-27 November 2026
+28 November 2026
 
-The Editors
-Differential Equations and Dynamical Systems
+Editors-in-Chief
+Acta Applicandae Mathematicae
 
 Dear Editors,
 
-Please consider my manuscript, "Common quadratic metrics and sharp strength bounds for state-dependent skew gains", as an Original Research article in Differential Equations and Dynamical Systems.
+Please consider my manuscript, "Common quadratic metrics and sharp strength bounds for state-dependent skew gains", as an original research article in Acta Applicandae Mathematicae.
 
-The paper studies quadratic stability certificates for triangular nonlinear aggregates with state-dependent rotating skew gains. It characterizes the full constant-metric cone common to every finite resolvent-strength window under explicit periodicity, spanning and root-saturation hypotheses. It also gives exact finite-window block-metric conditions and an inverse-square-root description of the contraction of their admissible ratios.
+The paper characterizes the complete cone of constant quadratic metrics common to every finite resolvent-strength window for a structured nonlinear aggregate with a state-dependent rank-two skew Jacobian. The transverse drift may be any constant symmetric positive-definite matrix. Under explicit periodicity, spanning and root-saturation hypotheses, every common metric is proportional to the block matrix formed by the transverse and longitudinal drifts, and existence is equivalent to a sharp coupling restriction. For prescribed windows, two scalar inequalities characterize drift-aligned block metrics; their normalized interval is independent of transverse anisotropy, with two-sided inverse-square-root collapse when 0<S<2b. Critical and supercritical coupling regimes are distinguished explicitly.
 
-A separate radial update inequality yields a sufficient explicit-Euler step bound independent of gain strength. The analysis covers bounded schedules and certain growing deterministic or predictable stochastic schedules through an accumulated-drift condition. Exact Euclidean certificate boundaries and translated-interaction examples distinguish metric failure, loss of uniform radial coercivity and actual local instability.
+The scalar-drift subfamily admits exact Euclidean strength boundaries and a sharp radial-update comparison. An anisotropic comparison supplies a sufficient common Euler step, with deterministic and stochastic convergence consequences under stated drift and predictability conditions. The paper distinguishes certificate failure, spectral instability and nonlinear divergence, and records the unconditional zero-gain stability baseline.
 
-The contribution is a theoretical nonlinear-stability analysis, with symbolic and numerical checks supplied for reproducibility. It does not claim an acceleration or covariance advantage over existing skew adjustments. The paper fits the journal's scope in differential equations and dynamical systems theory.
+The computational development includes an exact-input replacement evaluator using rational intermediates and verified final binary64 rounding. Its guarantee is restricted to supplied inputs and finite rounded outputs. Adversarial accuracy checks, complete-call timings and matched anisotropic trajectories report both its numerical benefits and substantial extra cost. The manuscript makes no claim of acceleration or universal finite-precision convergence.
 
-The manuscript and editable sources accompany this submission package. Code, synthetic input settings and generated results are in the private repository https://github.com/koffka-lab/common-quadratic-skew-gains, version v5.0.3-deds. Access is available on request from me; supporting materials will be made public upon publication. Funding, competing-interest and AI-assistance statements are included in the manuscript.
+An earlier version was declined by Differential Equations and Dynamical Systems. This expanded manuscript is presented for fresh consideration by Acta Applicandae Mathematicae and is not an invited journal revision. I believe its combination of matrix geometry, nonlinear stability and verified numerical evaluation is appropriate for the journal.
 
-Thank you for considering the manuscript.
+The work is original and has not been published. I am the sole author and declare no competing interests or external funding. All numerical inputs are synthetic. The supplementary source, code, settings, results and checksums are publicly available at https://github.com/koffka-lab/common-quadratic-skew-gains/releases/tag/v5.3.2-acta. I request the subscription publication route.
 
 Yours sincerely,
+
 Dr. Koffka Khan
 Department of Computing and Information Technology
+Faculty of Science and Technology
 The University of the West Indies, St. Augustine
 koffka.khan@sta.uwi.edu

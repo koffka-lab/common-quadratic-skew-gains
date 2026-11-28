@@ -1,0 +1,136 @@
+\section{Extension to anisotropic transverse drift}\label{sec:anisotropic}
+The scalar transverse curvature is not essential for the common-metric characterization. Let $A=A^T\succ0$ be any constant $p\times p$ matrix and replace the aggregate by
+\[
+ F_A(z,y)=(Az+u(y)v(z),by),\qquad W_A=\operatorname{diag}(A,b).
+\]
+Retain the gate and gradient hypotheses, including root saturation where necessity is claimed. The component potentials now use $z^TAz/2+by^2/2$ in place of $\psi$. Since $A$ is symmetric, the skew Jacobian is still $K=q\left(\begin{smallmatrix}0&v\\-v^T&0\end{smallmatrix}\right)/2$. Write $G_{A,\theta}=(I+\theta K)^{-1}F_A$, $a_-=\lambda_{\min}(A)$, $a_+=\lambda_{\max}(A)$ and
+\[
+ L_{\rm inv}=\left\|\begin{pmatrix}a_-^{-1}&S/(ba_-)\\0&b^{-1}\end{pmatrix}\right\|_2.
+\]
+This is an extension in the original Euclidean state coordinates; transforming $A$ to the identity by a nonorthogonal coordinate change would also change the Euclidean skew operation.
+
+\begin{theorem}[Complete anisotropic common-metric cone]\label{thm:anisotropic}
+If $S<2b$, the metric $W_A$ satisfies
+\begin{equation}\label{eq:anisotropicdrift}
+ x^TW_A G_{A,\theta}(x)\geq
+ \frac{1-S/(2b)}{L_{\rm inv}^2[1+(\Theta S/2)^2]}\|x\|^2
+ \qquad(0\leq\theta\leq\Theta<\infty).
+\end{equation}
+This sufficient assertion requires neither periodicity nor full spanning. Under the periodicity, positivity and full-spanning assumptions~\eqref{eq:periodic}, a constant common radial metric exists if and only if $S<2b$, and its complete cone is
+\[
+ \{\lambda\operatorname{diag}(A,b):\lambda>0\}.
+\]
+\end{theorem}
+\begin{proof}
+At a fixed state set $J=\left(\begin{smallmatrix}A&rv\\0&b\end{smallmatrix}\right)$ and $g=G_{A,\theta}(x)$. Then $F_A(x)=Jx$ and $x=J^{-1}(I+\theta K)g$. Direct multiplication gives
+\begin{equation}\label{eq:anisotropicupdate}
+ x^TW_Ag=g^T\mathcal Dg,\qquad
+ \mathcal D=
+ \begin{pmatrix}
+ I_p+\theta qr\,vv^T/(2b)&-rv/(2b)\\
+ -rv^T/(2b)&1
+ \end{pmatrix}.
+\end{equation}
+The strength-dependent block is positive semidefinite. The remaining matrix has smallest eigenvalue $1-r\|v\|/(2b)\geq1-S/(2b)$. Furthermore,
+\[
+ J^{-1}=\begin{pmatrix}A^{-1}&-rA^{-1}v/b\\0&1/b\end{pmatrix},
+ \qquad \|J^{-1}\|_2\leq L_{\rm inv},\qquad
+ \|I+\theta K\|_2\leq\sqrt{1+(\Theta S/2)^2}.
+\]
+The relation between $x$ and $g$ proves~\eqref{eq:anisotropicdrift}.
+
+For necessity write $H=\left(\begin{smallmatrix}M&\ell\\\ell^T&\kappa\end{smallmatrix}\right)\succ0$. With $N(z)=I-vv^T/\|v\|^2$, the fixed-state strength limit is now $(N(z)Az,0)$. It follows that
+\[
+ z^TMN(z)Az+y\ell^TN(z)Az\geq0.
+\]
+Varying $y$ and then translating $z$ by the period lattice gives $\ell^TN(z)A=0$. Since $A$ is invertible, $N(z)\ell=0$; full spanning with $p\geq2$ gives $\ell=0$. The same lattice-direction argument as before gives $\sym(MN(z)A)\succeq0$ at every phase. Congruence by $A^{-1}$ yields $C=\sym(A^{-1}MN(z))\succeq0$. Since $N(z)v(z)=0$, $v^TCv=0$, and therefore
+\[
+ C v=0,\qquad N(z)MA^{-1}v(z)=0.
+\]
+Thus every $v(z)$ is an eigenvector of $MA^{-1}$. This matrix is similar to the positive-definite matrix $A^{-1/2}MA^{-1/2}$. The continuous eigenvalue selected by $v(z)$ must be constant on $\mathbb R^p$; full spanning then gives $MA^{-1}=\rho I_p$ and $M=\rho A$, with $\rho>0$.
+
+Set $\eta=\kappa/(\rho b)$. At the root, congruence of the weighted linearized radial form by $J^{-1}(I+\theta K)$ reduces its active block, after division by $\rho$, to
+\begin{equation}\label{eq:anisotropiceta}
+ \begin{pmatrix}
+ 1+tS/b&-S/(2b)+t(1-\eta)/2\\
+ -S/(2b)+t(1-\eta)/2&\eta
+ \end{pmatrix},\qquad t=\theta S/2.
+\end{equation}
+Four times $b^2$ times its determinant is
+\[
+ 4b^2\eta-S^2+2btS(1+\eta)-b^2t^2(1-\eta)^2.
+\]
+Positivity at every finite strength forces $\eta=1$. At zero strength it then requires $S<2b$. Sufficiency has already been proved.
+\end{proof}
+
+\begin{theorem}[Exact finite windows for drift-aligned metrics]\label{thm:anisotropicfinite}
+For $H=\rho\operatorname{diag}(A,\eta b)$ with $\rho,\eta>0$, a strictly positive all-state radial constant on $[0,\Theta]$ exists exactly when
+\begin{align*}
+ \mathcal P_0(\eta)&=4b^2\eta-S^2>0,\\
+ \mathcal P_\Theta(\eta)&=4b^2\eta-S^2+
+ b\Theta S^2(1+\eta)-\frac{b^2\Theta^2S^2}{4}(1-\eta)^2>0.
+\end{align*}
+Root saturation is needed only for necessity. If these conditions hold, set
+\[
+ m=\min\{4b^2\eta,\mathcal P_0(\eta),\mathcal P_\Theta(\eta)\},\quad
+ \delta=\min\left\{1,\frac{m}{4b^2[1+\eta+\Theta S^2/(2b)]}\right\}.
+\]
+A sufficient radial constant is $\rho\delta/(L_{\rm inv}^2[1+(\Theta S/2)^2])$. If $0<S<2b$, the admissible normalized ratio interval and its two-sided asymptotic collapse are exactly those in Corollary~\ref{cor:collapse}. The endpoint inequalities apply also when $S\geq2b$. Their admissible set is independent of the eigenvalues of $A$.
+\end{theorem}
+\begin{proof}
+The update-coordinate calculation replaces $S$ in~\eqref{eq:anisotropiceta} by $R=r\|v\|$ and uses $t=\theta q\|v\|/2\in[0,\Theta R/2]$. The inactive block is the identity. Its active determinant polynomial is concave in $t$ and affine in $R^2$ at the two endpoints. The endpoint reduction therefore gives determinant at least $m/(4b^2)$ and trace at most $1+\eta+\Theta S^2/(2b)$. The smallest active eigenvalue is at least their ratio. Combining this with the inverse bound in the preceding proof establishes sufficiency. At strengths zero and $\Theta$, root saturation and invertible congruence require the two displayed root determinants to be strictly positive. For $0<S<2b$, substituting the normalized ratio $\eta$ in Corollary~\ref{cor:collapse} proves the interval and collapse claims. The endpoint polynomials themselves contain no eigenvalues of $A$. This characterizes drift-aligned metrics on a finite window, not all symmetric matrices on that window.
+\end{proof}
+
+\begin{remark}[Critical and supercritical coupling]\label{rem:anisotropicboundary}
+At $S=2b$, the zero-strength condition is $\eta>1$. For $\Theta>0$, $\mathcal P_\Theta(1)>0$, so the admissible interval is $(1,\eta_+(\Theta))$, where $\eta_+$ is the upper determinant root. Its upper endpoint is $1+\sqrt{8/(b\Theta)}+O(\Theta^{-1})$; the lower endpoint remains exactly one. Thus admissible ratios approach one only from above, and no fixed ratio works on every finite window. For $S>2b$, the lower cutoff $S^2/(4b^2)$ exceeds one, whereas the upper determinant root tends to one as $\Theta\to\infty$. The admissible set is therefore empty for sufficiently large windows, although it is nonempty at $\Theta=0$ and, by continuity, for sufficiently small positive windows. For example, $b=1$, $S=3$, $\Theta=100$ requires $\eta>9/4$, but $\mathcal P_{100}(9/4)=-32231.25$ and $\mathcal P'_{100}(9/4)=-55346$; concavity makes $\mathcal P_{100}$ negative throughout that admissible half-line. These distinctions concern the finite-window certificate, not stability of the zero-gain dynamics.
+\end{remark}
+
+\begin{corollary}[Anisotropic Euler and stochastic consequences]\label{cor:anisotropiceuler}
+Suppose $S<2b$ and define
+\[
+ \chi=S/(2b),\qquad
+ C_A=\frac{a_++b+\sqrt{(a_+-b)^2+4a_+b\chi^2}}{2(1-\chi^2)}.
+\]
+Put $w_- =\min(a_-,b)$, $w_+=\max(a_+,b)$ and
+\[
+ c_A(\theta)=\frac{1-S/(2b)}{L_{\rm inv}^2[1+(\theta S/2)^2]},\qquad
+ L_A=\left\|\begin{pmatrix}a_+&S\\0&b\end{pmatrix}\right\|_2.
+\]
+Then $G_{A,\theta}^TW_A G_{A,\theta}\leq C_A x^TW_A G_{A,\theta}$ for all states and finite nonnegative strengths. For deterministic Euler updates $x_{n+1}=x_n-\gamma_nG_{A,\theta_n}(x_n)$, assume $0<\gamma_n<2/C_A$. A fixed step and a bounded strength sequence give global exponential convergence. For arbitrary finite strengths, which may depend on the current state, convergence follows if
+\[
+ \sum_n\gamma_n(2-\gamma_nC_A)c_A(\theta_n)=\infty.
+\]
+For the continuous-time equation $\dot x=-G_{A,\theta(t)}(x)$, a measurable, locally bounded nonnegative schedule gives a unique global solution; $\int_0^\infty c_A(\theta(t))\,dt=\infty$ is sufficient for convergence, with exponential convergence when the schedule is bounded.
+
+For stochastic updates
+\[
+ x_{n+1}=x_n-\gamma_n(I+\theta_nK(x_n))^{-1}
+                 [F_A(x_n)+\xi_{n+1}],
+\]
+assume $x_n,\theta_n$ are $\mathcal F_n$-measurable, $\xi_{n+1}$ is $\mathcal F_{n+1}$-measurable, $\E\|x_0\|^2<\infty$, and
+\[
+ \E[\xi_{n+1}\mid\mathcal F_n]=0,\qquad
+ \E[\|\xi_{n+1}\|^2\mid\mathcal F_n]\leq\sigma^2+c_\xi\|x_n\|^2
+\]
+for constants $\sigma^2,c_\xi\geq0$. Let $\gamma_n>0$ be deterministic and choose a deterministic finite envelope $0\leq\theta_n\leq\Theta_n$ almost surely. If
+\[
+ \sum_n\gamma_n^2<\infty,\qquad
+ \sum_n\gamma_n c_A(\Theta_n)=\infty,
+\]
+then $x_n\to0$ almost surely and in mean square. For a fixed bounded envelope, the second condition reduces to $\sum_n\gamma_n=\infty$. All accumulated-drift conditions are sufficient.
+\end{corollary}
+\begin{proof}
+Since $A\preceq a_+I_p$, bound the update energy by $a_+\|g_z\|^2+bg_y^2$. In the active plane of~\eqref{eq:anisotropicupdate}, the generalized-eigenvalue comparison used in Theorem~\ref{thm:euler}, with $a_+$ in place of $a$, gives $C_A$; the inactive ratio is at most $a_+\leq C_A$. The remaining deterministic arguments use~\eqref{eq:anisotropicdrift}. For the stochastic arguments use resolvent nonexpansiveness and
+\[
+ \|F_A(x)\|\leq
+ \left\|\begin{pmatrix}a_+&S\\0&b\end{pmatrix}\right\|_2\|x\|.
+\]
+For $V_n=x_n^TW_Ax_n$, conditional expansion gives explicitly
+\[
+ \E[V_{n+1}\mid\mathcal F_n]\leq
+ \left(1+\frac{w_+(L_A^2+c_\xi)}{w_-}\gamma_n^2\right)V_n
+ -\frac{2c_A(\Theta_n)}{w_+}\gamma_nV_n
+ +w_+\sigma^2\gamma_n^2.
+\]
+Predictability permits the conditional cross term to vanish. Apply the almost-supermartingale argument to $V_n$ and to its deterministic expectation as in Theorem~\ref{thm:sagrowing}. The deterministic energy expansion and continuous-time integration are those of Theorem~\ref{thm:euler} and Corollary~\ref{cor:odegrowing}, with $c_A$ and $W_A$. No sharpness claim for $C_A$ for a fixed anisotropic field is made. At zero gain the original system is globally exponentially stable for every finite $S$, by variation of constants and $\|e^{-At}\|_2\leq e^{-a_-t}$.
+\end{proof}

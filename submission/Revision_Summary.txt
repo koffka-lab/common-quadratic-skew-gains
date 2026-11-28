@@ -1,9 +1,14 @@
-Minor revision v5.0.3-deds — 27 November 2026
+MINOR REVISION v5.3.2-acta - 28 November 2026
 
-The manuscript now identifies the original Euler tolerance as mixed absolute-relative and defines a scale-normalized residual without an additive denominator floor. The code reports resolution-limited cases separately. The affected suite was rerun: 40,000 resolved steps, zero resolution-limited steps and zero positive residuals; the largest signed residual is -5.91600e-5. Per-schedule results are supplied in the private repository.
+Qualified two-sided finite-window collapse by 0<S<2b throughout.
+Added critical-coupling and supercritical-coupling remarks and exact boundary checks.
+Made the anisotropic deterministic, continuous-time and stochastic assumptions explicit.
+Displayed the anisotropic conditional second-moment recursion.
+Recorded processor and BLAS/LAPACK metadata and reran only the timing panel.
+Updated the timing figure and reported medians; retained the earlier scientific results unchanged.
+Verified 48 independent full rational solves without changing the replacement kernel.
+Aligned the abstract, introduction, conclusion, cover letter, metadata and exact archive.
 
-The finite-window table and figure now show both scaled widths. At strength 8, the admissible width is 6.351748 and the full polynomial-root width is 6.469519. Definitions and the eventual inactivity of the cutoff are explicit.
+The anisotropic Euler constant remains sufficient. Correct rounding applies to supplied binary64 inputs, not field construction or whole-iteration convergence.
 
-The growing-envelope stochastic theorem now states gamma_n > 0 for every n. No claims of acceleration, covariance advantage or pairwise contraction have been introduced.
-
-This summary records the author's requested revisions; it is not a response to an authenticated journal decision.
+Public-access update: supplementary materials linked to GitHub release v5.3.2-acta; scientific results unchanged.

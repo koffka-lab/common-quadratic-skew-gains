@@ -1,0 +1,13 @@
+VALIDATION - v5.3.2-acta, 28 November 2026
+
+The manuscript compiles to 32 pages with eleven numbered references and no LaTeX warnings, undefined references, overfull or underfull boxes. The page layout was checked visually, with detailed inspection of the modified theorem, boundary remark, convergence statement/proof, timing discussion, bibliography and author documents. All 20 Python scripts parse successfully.
+
+The finite-window endpoint inequalities are unchanged. Two-sided inverse-square-root collapse is explicitly restricted to 0<S<2b. Exact symbolic arithmetic verifies the critical-coupling polynomial; exact rational arithmetic verifies the b=1, S=3, Theta=100 supercritical example and its negative derivative at the zero-strength cutoff. Concavity proves emptiness above that cutoff. Forty-eight independent full rational Gaussian-elimination solves match the replacement rank-two formulas.
+
+The anisotropic corollary now states its deterministic Euler step restriction, accumulated-drift condition, continuous-time schedule assumptions, stochastic filtration and predictability conditions, initial moment, conditional innovation moments, deterministic step sizes and strength envelope. The anisotropic conditional second-moment recursion is displayed. The Euler constant remains sufficient, and convergence conditions are not claimed necessary.
+
+Only the 54-row timing panel was rerun among the existing experiments. It now records the AMD EPYC 9V74 80-Core Processor, NumPy 2.3.5, OpenBLAS 0.3.30 BLAS/LAPACK build configuration, Python/platform versions and single-thread environment settings. The quoted medians and timing figure match the refreshed output. Timing figures are host-specific observations.
+
+All 27 other prior result files match v5.3.0 byte for byte, and the replacement kernel is unchanged. The 141-input panel, 617 rounding checks, 600 windows, 1,200 nonlinear states and 72,000 trajectory updates are retained rather than rerun. The 60,176 resolved and 11,824 excluded energy-check counts are unchanged. Updates are trajectory observations, not independent accuracy trials. Correct final rounding does not remove input-formation, outer-step or final-underflow limitations.
+
+The archive includes the current source, compiled manuscript, scripts, original input settings, retained and refreshed outputs, and current SHA-256 checksums. Run python code/verify_archive.py before regeneration. Every payload file except the manifest itself is covered. Prior versions are preserved separately. The supplementary materials are published through the public GitHub release v5.3.2-acta. No journal submission has been performed.

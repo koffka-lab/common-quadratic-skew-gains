@@ -257,3 +257,4 @@ if __name__=="__main__":
                            "device":"CPU","elapsed_seconds":time.perf_counter()-started}
     (OUT/"verification.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result,indent=2))
+

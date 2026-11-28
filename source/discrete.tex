@@ -1,41 +1,60 @@
 \section{A strength-independent Euler step and growing schedules}\label{sec:discrete}
-The generic growth estimate and~\eqref{eq:Wdrift} give an Euler step restriction that shrinks with $\Theta$. The active resolvent geometry gives a stronger result: the squared update and the drift contain the same factor $(1+t^2)^{-1}$. This cancellation yields a step bound independent of strength.
+The active resolvent geometry yields a step bound independent of strength. Writing the radial form in update coordinates gives an exact uniform comparison constant for the fixed metric $W$. The resulting Euler step guarantees quadratic decrease; it is not asserted to characterize all steps for which the iterates converge.
 
-\begin{theorem}[Radial update bound and Euler stability]\label{thm:euler}
+\begin{theorem}[Sharp radial update bound and Euler stability]\label{thm:euler}
 Assume the aggregate hypotheses and $S<2b$. Define
 \[
- C_* =\frac{w_{\max}L_0^2}{\beta_0},\qquad
+ \chi=\frac{S}{2b}<1,\qquad
+ C_\sharp=\frac{a+b+\sqrt{(a-b)^2+4ab\chi^2}}{2(1-\chi^2)},\qquad
  c(\theta)=\frac{\beta_0}{1+(\theta S/2)^2}.
 \]
 For every finite $\theta\geq0$ and every $x$,
 \begin{equation}\label{eq:radialcoco}
- G_\theta(x)^TWG_\theta(x)\leq C_* x^TWG_\theta(x).
+ G_\theta(x)^TWG_\theta(x)\leq C_\sharp x^TWG_\theta(x).
 \end{equation}
 Consequently, for any sequence of finite strengths and the iteration
-$x_{n+1}=x_n-\gamma_nG_{\theta_n}(x_n)$ with $0<\gamma_n<2/C_*$,
+$x_{n+1}=x_n-\gamma_nG_{\theta_n}(x_n)$ with $0<\gamma_n<2/C_\sharp$,
 \begin{equation}\label{eq:discretebound}
- V(x_{n+1})\leq V(x_n)-\gamma_n(2-\gamma_nC_*)c(\theta_n)\norm{x_n}^2.
+ V(x_{n+1})\leq V(x_n)-\gamma_n(2-\gamma_nC_\sharp)c(\theta_n)\norm{x_n}^2.
 \end{equation}
-In particular, a fixed $0<\gamma<2/C_*$ gives global exponential convergence uniformly over $\theta_n\in[0,\Theta]$. Unbounded strengths also give convergence if
+In particular, a fixed $0<\gamma<2/C_\sharp$ gives global exponential convergence uniformly over $\theta_n\in[0,\Theta]$. Unbounded strengths also give convergence if
 \begin{equation}\label{eq:clock}
- \sum_{n=0}^\infty \gamma_n(2-\gamma_nC_*)c(\theta_n)=\infty.
+ \sum_{n=0}^\infty \gamma_n(2-\gamma_nC_\sharp)c(\theta_n)=\infty.
 \end{equation}
-Strengths may be selected from the current state. The constant is sufficient, not asserted optimal.
+Strengths may be selected from the current state. Under root saturation, $C_\sharp$ is the smallest constant in~\eqref{eq:radialcoco} valid for every state and nonnegative strength. The Euler convergence condition remains sufficient.
 \end{theorem}
 \begin{proof}
-On the active plane, $B_{\mathrm R,\theta}^TB_{\mathrm R,\theta}=I/(1+t^2)$. Hence, by the norm bound for $J_R$,
+At a state with $v\ne0$, write $g=(g_Z,g_y)$ for the active coordinates of $G_\theta(x)$ and $x_A=(Z,y)$. Since $g=(I+tJ_0)^{-1}J_Rx_A$, where $J_0=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, we have
+\begin{equation}\label{eq:updatecoordinates}
+ x_A^T\operatorname{diag}(a,b)g=g^TD(R,t)g,\qquad
+ D(R,t)=\begin{pmatrix}1+tR/b&-R/(2b)\\-R/(2b)&1\end{pmatrix}.
+\end{equation}
+Here $t,R\geq0$, so $D(R,t)\succeq D(R,0)$. The larger root of
 \[
- G_\theta^TWG_\theta
- \leq w_{\max}\left[a^2\norm{z_\perp}^2+
-       \frac{L_0^2(Z^2+y^2)}{1+t^2}\right].
+ (1-\chi^2)C^2-(a+b)C+ab=0
 \]
-Equation~\eqref{eq:cancel} bounds the radial drift below by
-$a^2\norm{z_\perp}^2+\beta_0(Z^2+y^2)/(1+t^2)$.
-Since $L_0^2\geq a^2\geq\beta_0$, their comparison proves~\eqref{eq:radialcoco}. If $v=0$, the same estimate follows directly from the diagonal field. Expanding the quadratic $V(x-\gamma G)$ proves~\eqref{eq:discretebound}.
+is $C_\sharp\geq\max(a,b)$. For $0\leq R\leq S$, the symmetric matrix
+$C_\sharp D(R,0)-\operatorname{diag}(a,b)$ has nonnegative diagonal entries and determinant
+\[
+ (C_\sharp-a)(C_\sharp-b)-\frac{C_\sharp^2R^2}{4b^2}
+ =\frac{C_\sharp^2(S^2-R^2)}{4b^2}\geq0.
+\]
+It is therefore positive semidefinite. The active update energy is at most $C_\sharp$ times the active radial form. On the inactive space $g_\perp=az_\perp$, and the ratio of update energy to radial form is $a\leq C_\sharp$. If $v=0$, the diagonal field gives the same conclusion. This proves~\eqref{eq:radialcoco}.
+
+For sharpness, root saturation gives the active derivative $J_S$ at zero strength. Choose a nonzero generalized eigenvector $g$ satisfying
+$\operatorname{diag}(a,b)g=C_\sharp D(S,0)g$. The direction $e=J_S^{-1}g$ is well defined. Along states $\varepsilon e$ in the root active plane, the ratio $G_0^TWG_0/(x^TWG_0)$ tends to $C_\sharp$ as $\varepsilon\to0$. Hence no smaller uniform constant is possible. Without root saturation the same constant is sufficient but need not be sharp for a particular field.
+
+Expanding $V(x-\gamma G)=V(x)-2\gamma x^TWG+\gamma^2G^TWG$, and then using~\eqref{eq:Wdrift}, proves~\eqref{eq:discretebound}.
 
 For bounded strengths and a fixed step, $V(x_{n+1})\leq(1-d)V(x_n)$, where
-$d=\gamma(2-\gamma C_*)c(\Theta)/w_{\max}>0$. The preceding nonnegative quadratic expansion ensures $d\leq1$. This gives the exponential bound, with immediate convergence if $d=1$. In general $V(x_n)$ is nonincreasing. If its limit were positive, norm equivalence and~\eqref{eq:discretebound} would contradict~\eqref{eq:clock}. Thus its limit is zero.
+$d=\gamma(2-\gamma C_\sharp)c(\Theta)/w_{\max}>0$. The preceding nonnegative quadratic expansion ensures $d\leq1$. This gives the exponential bound, with immediate convergence if $d=1$. In general $V(x_n)$ is nonincreasing. If its limit were positive, norm equivalence and~\eqref{eq:discretebound} would contradict~\eqref{eq:clock}. Thus its limit is zero.
 \end{proof}
+
+The norm-based comparison
+\[
+ C_{\rm old}=w_{\max}L_0^2/\beta_0
+\]
+also satisfies~\eqref{eq:radialcoco}, as follows by comparing the active squared update and radial drift with their shared divisor $1+t^2$. Thus $C_\sharp\leq C_{\rm old}$. In the root-saturated family, every $\gamma>2/C_\sharp$ produces a one-step increase of $V$ arbitrarily near the root at zero strength, by the sharpness direction in the proof. This establishes a boundary for uniform one-step quadratic decrease in this metric, not a necessary boundary for asymptotic convergence. At equality, the nonincrease inequality alone supplies no strictly positive uniform decrease coefficient.
 
 The inequality~\eqref{eq:radialcoco} compares the field with its root. It is not pairwise cocoercivity of $G_\theta$, and no Jacobian bound on the rotating direction is used. It also does not compare iteration counts with the untransformed field or with symplectic gradient adjustment. Large strengths can make the guaranteed decrease very small, despite the common step restriction.
 

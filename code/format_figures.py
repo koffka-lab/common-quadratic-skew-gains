@@ -80,3 +80,4 @@ ax.set(xlabel='Iteration', ylabel='Quadratic energy')
 ax.legend()
 finish(fig, 4)
 print('Prepared Fig1–Fig4 as vector PDF and EPS, Matplotlib', matplotlib.__version__)
+

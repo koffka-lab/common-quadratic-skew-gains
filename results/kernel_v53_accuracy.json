@@ -1,0 +1,35 @@
+{
+  "version": "v5.3.0-acta",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "cases": 141,
+  "methods": 3,
+  "exact_system_residual_checks": 141,
+  "nearest_rounding_component_checks": 617,
+  "correctly_underflowed_nonzero_components": 21,
+  "tie_tests": 8,
+  "output_overflow_reported": true,
+  "reference_digits": 1500,
+  "by_method": {
+    "exact_rational": {
+      "finite": 141,
+      "unavailable": 0,
+      "max_relative_norm_error": "1.0",
+      "max_relative_norm_error_normal_reference": "8.99385242795555183e-17"
+    },
+    "scaled_binary64": {
+      "finite": 140,
+      "unavailable": 1,
+      "max_relative_norm_error": "9.99551903643321048e+83",
+      "max_relative_norm_error_normal_reference": "9.99551903643321048e+83"
+    },
+    "dense_binary64": {
+      "finite": 128,
+      "unavailable": 13,
+      "max_relative_norm_error": "5.85895226958895865e+82",
+      "max_relative_norm_error_normal_reference": "5.85895226958895865e+82"
+    }
+  },
+  "all_output_zero_cases": 5,
+  "limits": "Correct rounding is for supplied binary64 inputs. Genuine final underflow may have relative error one. No guarantee for field evaluation or complete trajectories."
+}

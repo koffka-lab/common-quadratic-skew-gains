@@ -1,0 +1,13 @@
+{
+  "version": "v5.3.0-acta",
+  "symbolic_matrix_identities": 3,
+  "window_cases": 600,
+  "feasible_windows": 274,
+  "infeasible_windows": 326,
+  "interior_sector_checks": 5480,
+  "minimum_normalized_sector_slack": 3.738555929048857e-08,
+  "nonlinear_configurations": 12,
+  "nonlinear_states": 1200,
+  "minimum_normalized_nonlinear_slack": 0.007314784813891294,
+  "scope": "Finite floating-point diagnostics of analytical anisotropic theorems; not interval certificates."
+}

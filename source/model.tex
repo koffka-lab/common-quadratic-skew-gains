@@ -61,3 +61,17 @@ The determinant of the symmetric active numerator is $D(R,t)/4$, where
 The skew matrix maps the span of $(v,0)$ and $(0,1)$ to itself and is zero on its orthogonal complement. Direct inversion yields $(I+\theta K_Q)^{-1}=(1+t^2)^{-1}\left(\begin{smallmatrix}1&-t\\t&1\end{smallmatrix}\right)$. Multiplication gives \eqref{eq:radial}; expanding its symmetric determinant gives \eqref{eq:det}. This is a pointwise orthogonal decomposition, not a change of coordinates differentiated along trajectories. Therefore no derivative of the rotating basis is missing. If $\nu=0$, $K=0$ and the field is $(az,by)$.
 \end{proof}
 
+
+\subsection{Zero-gain baseline}
+At $\theta=0$, the original dynamics are globally exponentially stable for every finite $S$, with no condition $S<2b$. Indeed,
+\[
+ y(t)=y(0)e^{-bt},\qquad
+ \norm{z(t)}\leq e^{-at}\norm{z(0)}+S|y(0)|\,I_{a,b}(t),
+\]
+where variation of constants and $|u(y)|\norm{v(z)}\leq S|y|$ give
+\[
+ I_{a,b}(t)=\int_0^t e^{-a(t-r)}e^{-br}\,dr
+ =\begin{cases}(e^{-bt}-e^{-at})/(a-b),&a\ne b,\\
+ te^{-at},&a=b.\end{cases}
+\]
+For any $0<\lambda<\min(a,b)$, $I_{a,b}(t)\leq e^{-\lambda t}/(a-\lambda)$, so norm equivalence gives a global exponential bound. Existence is global by the linear-growth estimate. Thus the coupling restriction in the common-metric theorem concerns one certificate for a family of transformed fields; it is not a necessary stability condition for the untransformed aggregate. The known root makes this a certificate-design model, not an unknown-root search problem.

@@ -1,0 +1,15 @@
+{
+  "version": "v5.3.1-acta",
+  "critical_coupling_identity": true,
+  "supercritical_example": {
+    "b": 1,
+    "S": 3,
+    "Theta": 100,
+    "eta_cutoff": "9/4",
+    "P_at_cutoff": "-128925/4",
+    "derivative_at_cutoff": "-55346",
+    "admissible_set_empty": true
+  },
+  "independent_full_rational_solves": 48,
+  "note": "Targeted checks of the correction; not a new general accuracy experiment."
+}

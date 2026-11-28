@@ -1,0 +1,15 @@
+{
+  "version": "v5.2.0-acta",
+  "seed": 20261128,
+  "parameter_cases": 600,
+  "sector_points_per_case": 20,
+  "precision_decimal_digits": 400,
+  "precision_dimensions": [1, 2, 8],
+  "precision_strengths": [0, 1e-12, 1, 10000, 100000000, 1e16, 1e100, 1e200, 1e308],
+  "euler_steps": 10000,
+  "euler_initial_state": [2, -1.5, 2],
+  "euler_step_fraction": 0.9,
+  "euler_schedules": ["zero", "eight", "switching", "growing"],
+  "euler_relative_tolerance": 1e-12,
+  "claim_scope": "finite numerical diagnostics; all-state and all-strength conclusions are analytical"
+}

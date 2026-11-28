@@ -1,0 +1,12 @@
+{
+  "version": "v5.2.1-acta",
+  "precision_decimal_digits": 400,
+  "projection_strengths": [1, 100000000, 1e16, 1e100],
+  "inactive_fractions": [0, 1e-12, 1e-8],
+  "underflow_cases": [
+    {"theta": 1e160, "field_component": 1e100},
+    {"theta": 1e200, "field_component": 1e300},
+    {"theta": 1e308, "field_component": 1e300}
+  ],
+  "claim_scope": "Adversarial diagnostics of known evaluator limitations; these are not accuracy certification tests. Earlier v5.2.0 studies retain their original settings and results."
+}

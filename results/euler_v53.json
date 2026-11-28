@@ -1,0 +1,11 @@
+{
+  "version": "v5.3.0-acta",
+  "runs": 24,
+  "steps_per_run": 3000,
+  "total_updates": 72000,
+  "resolved": 60176,
+  "resolution_limited": 11824,
+  "positive_violations": 0,
+  "max_final_state_relative_difference": 4.4910191916099586e-14,
+  "scope": "Finite binary64 trajectories; exact-input gain evaluation does not make field construction or the outer Euler step exact. No universal finite-precision convergence claim."
+}

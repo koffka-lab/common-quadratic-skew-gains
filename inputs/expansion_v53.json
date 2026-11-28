@@ -1,0 +1,19 @@
+{
+  "version": "v5.3.0-acta",
+  "seed": 20261129,
+  "reference_digits": 1500,
+  "accuracy_dimensions": [1, 2, 8],
+  "accuracy_strengths": [0, 1e-12, 1, 1e8, 1e16, 1e100, 1e200, 1e308],
+  "scale_pairs": [[1,1], [1e-200,1], [1e200,1], [1,1e-200], [1,1e200]],
+  "timing_dimensions": [1, 2, 8, 32, 128, 512],
+  "timing_strengths": [1, 1e16, 1e200],
+  "timing_repetitions": 5,
+  "anisotropic_dimensions": [2,4,8],
+  "anisotropy_ratios": [1,4,16,64],
+  "states_per_configuration": 100,
+  "finite_window_cases": 600,
+  "sectors_per_window": 20,
+  "euler_steps": 3000,
+  "euler_step_fraction": 0.9,
+  "claim_scope": "Proved exact-input rounding guarantee and anisotropic results; finite accuracy, timing and trajectory experiments are separately identified."
+}

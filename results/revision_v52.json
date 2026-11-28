@@ -1,0 +1,196 @@
+{
+  "version": "v5.2.0-acta",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "sympy": "1.14.0",
+  "mpmath": "1.3.0",
+  "symbolic_identities": 5,
+  "parameter_cases": 600,
+  "sector_checks": 12000,
+  "max_generalized_eigenvalue_relative_error": 1.1102269796014609e-10,
+  "max_sharpness_ratio_relative_error": 1.4191592339652024e-10,
+  "min_normalized_psd_eigenvalue": -2.0816681711721685e-16,
+  "precision_cases": 27,
+  "precision_max_relative_norm_error": 3.061189728767279e-16,
+  "constant_old": 94.91701183540955,
+  "constant_sharp": 5.882590600606133,
+  "ceiling_old": 0.021071038387387202,
+  "ceiling_sharp": 0.33998626383993524,
+  "ceiling_ratio": 16.135240114385905,
+  "cancellation_witness": [
+    {
+      "theta": 100000000.0,
+      "subtractive_gz": -2.0050038962438066e-08,
+      "scaled_gz": -2.005003967087184e-08,
+      "reference_gz": "-0.000000020050039670871843792261802496370246",
+      "scaled_component_relative_error": 2.284059484582309e-16
+    },
+    {
+      "theta": 1000000000000.0,
+      "subtractive_gz": -2.0046186932631826e-12,
+      "scaled_gz": -2.0050041680357076e-12,
+      "reference_gz": "-2.0050041680357071382887342595336641e-12",
+      "scaled_component_relative_error": 2.0595121364685432e-16
+    },
+    {
+      "theta": 1e+16,
+      "subtractive_gz": 8.881784197001252e-16,
+      "scaled_gz": -2.0050041680558022e-16,
+      "reference_gz": "-2.0050041680558019904840465800983066e-16",
+      "scaled_component_relative_error": 9.718428757458899e-17
+    },
+    {
+      "theta": 1e+100,
+      "subtractive_gz": -8.881784197001252e-16,
+      "scaled_gz": -2.005004168055804e-100,
+      "reference_gz": "-2.0050041680558039682848717701331222e-100",
+      "scaled_component_relative_error": 5.446813436115031e-17
+    },
+    {
+      "theta": 1e+200,
+      "subtractive_gz": 4.9991674991576,
+      "scaled_gz": -2.0050041680558042e-200,
+      "reference_gz": "-2.0050041680558040608554508472917056e-200",
+      "scaled_component_relative_error": 5.989907172636536e-17
+    },
+    {
+      "theta": 1e+308,
+      "subtractive_gz": "nonfinite",
+      "scaled_gz": -2.005004168055804e-308,
+      "reference_gz": "-2.0050041680558039781571663909613517e-308",
+      "scaled_component_relative_error": 6.305775777834584e-17
+    }
+  ],
+  "euler": [
+    {
+      "step_choice": "legacy_step",
+      "schedule": "zero",
+      "gamma": 0.018963934548648483,
+      "final_energy": 2.947832800795289e-166,
+      "final_state_norm": 1.4962233603310021e-83,
+      "resolved": 10000,
+      "resolution_limited": 0,
+      "max_signed_residual": -0.008748278298516985,
+      "positive_violations": 0,
+      "resolution_reasons": {
+        "resolved": 10000
+      }
+    },
+    {
+      "step_choice": "legacy_step",
+      "schedule": "eight",
+      "gamma": 0.018963934548648483,
+      "final_energy": 1.0166125056803847e-41,
+      "final_state_norm": 2.2409522484875226e-21,
+      "resolved": 10000,
+      "resolution_limited": 0,
+      "max_signed_residual": -0.00647333446465793,
+      "positive_violations": 0,
+      "resolution_reasons": {
+        "resolved": 10000
+      }
+    },
+    {
+      "step_choice": "legacy_step",
+      "schedule": "switching",
+      "gamma": 0.018963934548648483,
+      "final_energy": 1.4228559694832468e-82,
+      "final_state_norm": 1.0501340626705298e-41,
+      "resolved": 10000,
+      "resolution_limited": 0,
+      "max_signed_residual": -0.0006579640126605855,
+      "positive_violations": 0,
+      "resolution_reasons": {
+        "resolved": 10000
+      }
+    },
+    {
+      "step_choice": "legacy_step",
+      "schedule": "growing",
+      "gamma": 0.018963934548648483,
+      "final_energy": 0.0005020691331018173,
+      "final_state_norm": 0.013361975824243658,
+      "resolved": 10000,
+      "resolution_limited": 0,
+      "max_signed_residual": -5.685867749207449e-05,
+      "positive_violations": 0,
+      "resolution_reasons": {
+        "resolved": 10000
+      }
+    },
+    {
+      "step_choice": "sharp_step",
+      "schedule": "zero",
+      "gamma": 0.3059876374559417,
+      "final_energy": 0.0,
+      "final_state_norm": 5e-324,
+      "resolved": 967,
+      "resolution_limited": 9033,
+      "max_signed_residual": -0.3682112334833101,
+      "positive_violations": 0,
+      "resolution_reasons": {
+        "resolved": 967,
+        "underflow_scale": 9033
+      }
+    },
+    {
+      "step_choice": "sharp_step",
+      "schedule": "eight",
+      "gamma": 0.3059876374559417,
+      "final_energy": 0.0,
+      "final_state_norm": 1.29292e-318,
+      "resolved": 4823,
+      "resolution_limited": 5177,
+      "max_signed_residual": -0.0965388741564641,
+      "positive_violations": 0,
+      "resolution_reasons": {
+        "resolved": 4823,
+        "underflow_scale": 5177
+      }
+    },
+    {
+      "step_choice": "sharp_step",
+      "schedule": "switching",
+      "gamma": 0.3059876374559417,
+      "final_energy": 0.0,
+      "final_state_norm": 5e-324,
+      "resolved": 1916,
+      "resolution_limited": 8084,
+      "max_signed_residual": -0.0105702001583092,
+      "positive_violations": 0,
+      "resolution_reasons": {
+        "resolved": 1916,
+        "underflow_scale": 8084
+      }
+    },
+    {
+      "step_choice": "sharp_step",
+      "schedule": "growing",
+      "gamma": 0.3059876374559417,
+      "final_energy": 4.352207077211321e-69,
+      "final_state_norm": 4.3765438239637716e-35,
+      "resolved": 10000,
+      "resolution_limited": 0,
+      "max_signed_residual": -0.0007920390490972417,
+      "positive_violations": 0,
+      "resolution_reasons": {
+        "resolved": 10000
+      }
+    }
+  ],
+  "root_energy_boundary": [
+    {
+      "factor": 0.99,
+      "relative_energy_change": -0.012007350707886728
+    },
+    {
+      "factor": 1.0,
+      "relative_energy_change": 1.9802994376862668e-16
+    },
+    {
+      "factor": 1.01,
+      "relative_energy_change": 0.012249923449460097
+    }
+  ],
+  "limits": "finite diagnostics, no componentwise or all-input floating-point guarantee; legacy simulations retained separately"
+}

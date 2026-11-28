@@ -1,0 +1,13 @@
+configuration,schedule,final_state_relative_difference
+scalar4,zero,0.0
+scalar4,eight,4.4910191916099586e-14
+scalar4,switching,1.4423285961424715e-16
+scalar4,growing,3.445696832129061e-14
+anisotropy4,zero,0.0
+anisotropy4,eight,1.0763160766975867e-14
+anisotropy4,switching,1.4758034228542246e-15
+anisotropy4,growing,2.0179644884398915e-14
+anisotropy16,zero,0.0
+anisotropy16,eight,5.95862752433877e-15
+anisotropy16,switching,3.577636286050554e-16
+anisotropy16,growing,2.2947132625602615e-15
